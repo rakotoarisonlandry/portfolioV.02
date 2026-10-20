@@ -21,7 +21,7 @@ export default function HomePage() {
       <section className="mx-auto grid w-[min(1200px,calc(100%-96px))] grid-cols-[1.08fr_1fr] items-center gap-16 py-20 max-[1050px]:w-[calc(100%-64px)] max-[1050px]:gap-8 max-[799px]:grid-cols-1 max-[799px]:gap-10 max-[799px]:py-12">
         <div className="max-w-[600px]">
           <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[1.4px] text-[#696773]">
-            <span className="h-2 w-2 rounded-full bg-[#527d5c] shadow-[0_0_0_4px_#527d5c12]" /> {en ? "FULLSTACK DEVELOPER · WEB & MOBILE" : "DÉVELOPPEUR FULLSTACK · WEB & MOBILE"}
+             {en ? "FULLSTACK DEVELOPER · WEB & MOBILE" : "DÉVELOPPEUR FULLSTACK · WEB & MOBILE"}
           </p>
           <h1 className="my-7 text-[clamp(52px,6.25vw,85px)] font-medium leading-[1.05] tracking-[-5px] max-[1050px]:tracking-[-3.5px] max-[799px]:text-[clamp(60px,12vw,85px)]">
             {en ? "Ideas," : "Des idées,"}
