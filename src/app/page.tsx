@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <section className="mx-auto grid shell grid-cols-[1.08fr_1fr] items-center gap-16 py-20 max-[1050px]:gap-8 max-[799px]:grid-cols-1 max-[799px]:gap-10 max-[799px]:py-12">
-        <div className="max-w-[600px]">
+        <div data-reveal className="max-w-[600px]">
           <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[1.4px] text-[#696773]">
              {en ? "FULLSTACK DEVELOPER · WEB & MOBILE" : "DÉVELOPPEUR FULLSTACK · WEB & MOBILE"}
           </p>
@@ -79,7 +79,7 @@ export default function HomePage() {
         </div>
       </div>
       <section className="mx-auto shell py-[88px]" id="projects">
-        <div className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
+        <div data-reveal className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
           <div>
             <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">01 / {en ? "SELECTED PROJECTS" : "PROJETS SÉLECTIONNÉS"}</p>
             <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px]">
@@ -90,7 +90,7 @@ export default function HomePage() {
             {en ? "All projects" : "Tous les projets"} <ArrowUpRight size={17} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-6 max-[799px]:grid-cols-1">
+        <div data-reveal className="grid grid-cols-2 gap-6 max-[799px]:grid-cols-1">
           {[projects[0], projects[1], projects[3], projects[4]].map(
             (project) => (
               <PortfolioCard key={project.slug} project={project} />
@@ -100,7 +100,7 @@ export default function HomePage() {
       </section>
       <section className="border-y border-[#e6e3e9] bg-[#f2eff8] dark:border-[#39323f] dark:bg-[#17181d]">
         <div className="mx-auto shell py-[88px]">
-          <div className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
+          <div data-reveal className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
             <div>
               <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773] dark:text-[#b8b1c3]">02 / {en ? "WHAT I CAN BRING" : "CE QUE JE PEUX APPORTER"}</p>
               <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px] dark:text-[#f0edf5]">
@@ -113,7 +113,7 @@ export default function HomePage() {
               {en ? "From interface to data, I connect technical details to users’ needs." : "De l’interface aux données, je relie les détails techniques aux besoins des utilisateurs."}
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-5 max-[799px]:grid-cols-1">
+          <div data-reveal className="grid grid-cols-3 gap-5 max-[799px]:grid-cols-1">
             {[
               {
                 icon: Code2,
@@ -148,7 +148,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto grid shell grid-cols-2 gap-16 py-[88px] max-[799px]:grid-cols-1 max-[799px]:gap-8">
+      <section data-reveal className="mx-auto grid shell grid-cols-2 gap-16 py-[88px] max-[799px]:grid-cols-1 max-[799px]:gap-8">
         <div>
           <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">03 / {en ? "BEHIND THE CODE" : "DERRIÈRE LE CODE"}</p>
           <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px]">

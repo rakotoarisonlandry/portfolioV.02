@@ -101,7 +101,7 @@ export default function ServicesPage() {
     : services;
   return (
     <div className="mx-auto shell py-[88px] max-[799px]:py-[58px]">
-      <header className="mb-[55px] max-w-[850px]">
+      <header data-reveal className="mb-[55px] max-w-[850px]">
         <p className="mb-5 text-[10px] font-semibold leading-[1.6] tracking-[1.9px] text-[var(--portfolio-muted)]">
           {en
             ? "EXPERTISE / FROM NEED TO PRODUCT"

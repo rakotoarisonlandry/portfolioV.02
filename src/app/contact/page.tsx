@@ -8,7 +8,7 @@ export default function ContactPage() {
   const en = language === "en";
   return (
     <div className="mx-auto shell py-[88px] max-[799px]:py-[58px]">
-      <header className="mb-[55px] max-w-[850px]">
+      <header data-reveal className="mb-[55px] max-w-[850px]">
         <p className="mb-5 text-[10px] font-semibold leading-[1.6] tracking-[1.9px] text-[var(--portfolio-muted)]">{en ? "CONTACT / LET’S CONNECT" : "CONTACT / FAISONS CONNAISSANCE"}</p>
         <h1 className="mb-6 text-[clamp(42px,5.4vw,70px)] font-medium leading-[1.15] tracking-[-3px]">
           {en ? "It all starts with" : "Tout commence par"}
