@@ -35,14 +35,15 @@ export function Footer() {
             landry<span>.</span>
           </Link>
           <p>© {new Date().getFullYear()} Landry Rakotoarison</p>
-          <div>
-            <a href="mailto:landrybrigea@gmail.com">
+          <div className="flex items-center gap-5">
+            <a href="mailto:landrybrigea@gmail.com" className="arrow-link inline-flex items-center gap-1.5">
               {english ? "Email" : "Email"} <ArrowUpRight size={14} />
             </a>
             <a
               href="https://github.com/rakotoarisonlandry"
               target="_blank"
               rel="noreferrer"
+              className="inline-flex items-center gap-1.5"
             >
               <Github size={16} /> GitHub
             </a>
