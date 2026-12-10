@@ -1,7 +1,9 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
+import { DotField } from "@/components/ui/dot-field";
 import { useLanguage } from "./language-provider";
 export function Footer() {
   const { language } = useLanguage();
@@ -21,6 +23,12 @@ export function Footer() {
           <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-md border border-white/30 px-5 text-xs font-medium text-white">
             {english ? "Let's talk" : "Discutons ensemble"} <ArrowUpRight size={18} />
           </Link>
+        </div>
+        <div
+          className="h-[clamp(110px,20vw,260px)]"
+          style={{ "--dot-color": "#bd9af3" } as CSSProperties}
+        >
+          <DotField text="landry." gap={4} dot={2.6} interactive state="form" duration={1400} />
         </div>
         <div className="flex items-center justify-between gap-6 border-t border-white/20 py-6 text-xs max-[799px]:flex-wrap">
           <Link href="/" className="wordmark">
