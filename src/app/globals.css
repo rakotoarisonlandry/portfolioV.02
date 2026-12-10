@@ -2657,3 +2657,16 @@ html.dark .footer-night {
 html[data-scroll-lock] {
   overflow: hidden;
 }
+
+/* Sweep : les mots s'allument au défilement (sans JS ou en reduced-motion : tout est allumé) */
+.sweep-word {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+html.js .sweep-word:not(.is-lit) {
+  opacity: 0.18;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .sweep-word:not(.is-lit) {
+    opacity: 1;
+  }
+}

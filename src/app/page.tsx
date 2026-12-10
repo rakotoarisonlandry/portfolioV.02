@@ -15,6 +15,7 @@ import { skills } from "@/data/skills";
 import { PortfolioCard } from "@/components/ui/portfolio-card";
 import { DotField } from "@/components/ui/dot-field";
 import { PixelEdge } from "@/components/ui/pixel-edge";
+import { SweepText } from "@/components/ui/sweep-text";
 import { useLanguage } from "@/components/layout/language-provider";
 export default function HomePage() {
   const { language } = useLanguage();
@@ -174,10 +175,11 @@ export default function HomePage() {
           </h2>
         </div>
         <div>
-          <p className="text-sm leading-8 text-[#696773]">
-            {en ? "I’m Landry Rakotoarison, a fullstack developer based in Madagascar. I create products where technology serves a concrete purpose, from recycling with Plastikôo to local SEO with our RobIA project." : "Je suis Landry Rakotoarison, développeur fullstack basé à Madagascar. J’aime créer des produits où la technique sert un usage concret, du recyclage avec Plastikôo au SEO local avec notre projet RobIA."}
-          </p>
-          <Link href="/about" className="arrow-link mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
+          <SweepText
+            className="text-[clamp(17px,1.45vw,21px)] leading-[1.65] tracking-[-0.2px] text-[var(--brand-ink)]"
+            text={en ? "I’m Landry Rakotoarison, a fullstack developer based in Madagascar. I create products where technology serves a concrete purpose, from recycling with Plastikôo to local SEO with our RobIA project." : "Je suis Landry Rakotoarison, développeur fullstack basé à Madagascar. J’aime créer des produits où la technique sert un usage concret, du recyclage avec Plastikôo au SEO local avec notre projet RobIA."}
+          />
+          <Link href="/about" className="arrow-link mr-6 mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
             {en ? "Discover my journey" : "Découvrir mon parcours"} <ArrowUpRight size={17} />
           </Link>
           <a
