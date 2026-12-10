@@ -16,7 +16,7 @@ Couleurs (existantes, renommées en tokens) :
 | `--brand-ink-soft` | `#696773` | `#b8b1c3` |
 | `--brand-paper` | `#faf9f6` | `#17141c` |
 | `--brand-line` | `#e6e3e9` | `#39323f` |
-| `--brand-accent` | `#7046d5` | `#c4a6fa` |
+| `--brand-accent` | `#7046d5` | `#bd9af3` |
 | `--brand-accent-deep` | `#5933b5` | `#a98be8` |
 | `--brand-live` | `#4ade80` | `#4ade80` |
 
@@ -25,7 +25,8 @@ Couleurs (existantes, renommées en tokens) :
 - Police : Poppins conservée.
 - Easing : `--ease-out: cubic-bezier(.22,1,.36,1)`, `--ease-swift: cubic-bezier(.32,.72,0,1)`, `--ease-button: cubic-bezier(.2,1,.25,1)`.
 - Durées : `--dur-fast: .14s`, `--dur-base: .24s`, `--dur-reveal: .9s`.
-- Espacement : `--gutter: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem)` ; `--space-*` dérivés par `calc()`.
+- Espacement : `--gutter: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem)` ; `--space-*` dérivés par `calc()`. Le conteneur `.shell` devient `min(1200px, 100% - 2 × gutter)` et remplace les largeurs codées en dur (`w-[min(1200px,calc(100%-96px))]` + variantes) dans toutes les pages.
+- Les classes Tailwind `transition` utilisent `--dur-base` / `--ease-out` par défaut (`--default-transition-*` dans `@theme`).
 
 ## 2. Champ de points — `src/components/ui/dot-field.tsx`
 
@@ -49,7 +50,7 @@ Utilisations :
 - **Lenis** (`npm install lenis`) dans `src/components/layout/smooth-scroll.tsx` ; non initialisé en reduced-motion ; `html { scroll-behavior: smooth }` reste le repli.
 - **Reveal** : `src/components/ui/reveal.tsx` (IntersectionObserver, classe `is-in` ajoutée une fois, fade + translateY, `--dur-reveal`/`--ease-out`). Sans IO → visible directement.
 - **Bandeau outils** de l'accueil → `marquee` continu (pause au survol, statique en reduced-motion).
-- **Keyframes nommées** : `rise`, `marquee`, `sheen` (boutons CTA), `breathe` (pastille « disponible »), `ping`, `arrow-swap` (flèches des liens), `page-arrive`.
+- **Keyframes nommées** (le « rise » est porté par le reveal) : `marquee`, `sheen` (boutons CTA), `breathe` (pastille « disponible »), `ping`, `arrow-swap` (flèches des liens), `page-arrive`.
 - **Rail de progression** : greffé sur la section existante « Avancer, étape par étape » (Comprendre / Concevoir / Développer / Livrer) de `src/app/services/page.tsx`, textes inchangés ; ligne remplie par ratio de scroll (0 à 85 % de l'écran, 1 à 45 %), points `is-lit`. Sans JS : liste simple.
 - **Transition de page** : `page-arrive` sur `<main>` à chaque changement de route.
 
@@ -59,7 +60,7 @@ Structure prête : nouveaux projets = entrées dans `src/data/projects.ts` ; com
 
 ## 5. Ménage
 
-Suppression du code mort non importé : `background-canvas.tsx`, `hero-section.tsx`, `animated-text.tsx`. Suppression de `lottie-react` et des fichiers lottie si plus utilisés.
+Suppression du code mort non importé : `background-canvas.tsx`, `hero-section.tsx`, `about-section.tsx`, `animated-text.tsx`. Suppression de `lottie-react` et des fichiers lottie si plus utilisés.
 
 ## Hors périmètre
 
