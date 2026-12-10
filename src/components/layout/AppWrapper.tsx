@@ -3,18 +3,19 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Loader from "@/components/ui/Loader";
 
-const LOADER_MINIMUM_DURATION = 2000;
+const LOADER_MINIMUM_DURATION = 1000;
 
 export default function AppWrapper({ children }: { children: ReactNode }) {
-  const [isLoading, setIsLoading] = useState(true);
+  const [phase, setPhase] = useState<"form" | "burst" | "done">("form");
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timeoutId: number | undefined;
 
     const finishLoading = () => {
       timeoutId = window.setTimeout(
-        () => setIsLoading(false),
-        LOADER_MINIMUM_DURATION,
+        () => setPhase(reduced ? "done" : "burst"),
+        reduced ? 0 : LOADER_MINIMUM_DURATION,
       );
     };
 
@@ -33,7 +34,9 @@ export default function AppWrapper({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      {isLoading && <Loader />}
+      {phase !== "done" && (
+        <Loader phase={phase} onFinish={() => setPhase("done")} />
+      )}
     </>
   );
 }
