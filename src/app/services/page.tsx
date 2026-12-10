@@ -10,6 +10,7 @@ import {
   Check,
 } from "lucide-react";
 import { useLanguage } from "@/components/layout/language-provider";
+import { StepsRail } from "@/components/ui/steps-rail";
 const services = [
   {
     icon: Code2,
@@ -174,8 +175,8 @@ export default function ServicesPage() {
             </>
           )}
         </h2>
-        <div className="my-10 grid grid-cols-4 gap-[25px] max-[799px]:grid-cols-2">
-          {[
+        <StepsRail
+          steps={[
             {
               title: en ? "Understand" : "Comprendre",
               text: en
@@ -200,21 +201,11 @@ export default function ServicesPage() {
                 ? "Check, deploy and prepare what comes next."
                 : "Vérifier, déployer et préparer la suite.",
             },
-          ].map((item, i) => (
-            <div key={item.title}>
-              <span className="text-[12px] text-[var(--portfolio-purple)]">
-                0{i + 1}
-              </span>
-              <h3 className="mt-[18px] font-medium">{item.title}</h3>
-              <p className="text-[12px] leading-[1.9] text-[var(--portfolio-muted)]">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
+          ]}
+        />
         <Link
           href="/contact"
-          className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-md bg-[var(--portfolio-purple)] px-6 py-3.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#5933b5]"
+          className="btn-sheen arrow-link inline-flex min-h-12 items-center justify-center gap-3.5 rounded-md bg-[var(--portfolio-purple)] px-6 py-3.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#5933b5]"
         >
           {en ? "Let’s discuss your needs" : "Parlons de votre besoin"}{" "}
           <ArrowUpRight size={18} />
