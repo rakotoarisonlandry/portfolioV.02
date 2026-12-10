@@ -69,3 +69,12 @@ Cadran épinglé (process dial), anneau 3D three.js, glass reveal WebGL, changem
 ## Vérification
 
 `npm run typecheck`, `npm run lint`, `npm run build` passent ; parcours manuel accueil / projets / détail / expertises / contact en clair, sombre, FR, EN, mobile et reduced-motion.
+
+## 6. Fonds (ajout du 2026-12-10)
+
+Repris de miscstudio.nl, couleurs du portfolio conservées :
+- **Grille de points** globale sur `body` (24 px, `--grid-dot`, variante sombre).
+- **Section nuit** (`.night`, `--brand-void` / `--brand-panel`) : « 02 / Ce que je peux apporter » sur l'accueil, cartes sombres arrondies.
+- **Bords en pixels dissous** (`PixelEdge`, canvas déterministe) en haut/bas de la section nuit et en haut du pied de page (grille de points ajoutée au pied de page, couleurs inchangées).
+- **Halo** violet derrière le portrait et **projecteur** (`.spotlight`) derrière « 03 / Derrière le code ».
+- Le vrai fond sombre du site (`#131418`) devient la valeur sombre de `--brand-paper`.

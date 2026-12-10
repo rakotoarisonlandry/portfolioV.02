@@ -4,12 +4,14 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
 import { DotField } from "@/components/ui/dot-field";
+import { PixelEdge } from "@/components/ui/pixel-edge";
 import { useLanguage } from "./language-provider";
 export function Footer() {
   const { language } = useLanguage();
   const english = language === "en";
   return (
-    <footer className="bg-[#27252e] py-4 text-white dark:bg-[#111116]">
+    <footer className="footer-night relative bg-[#27252e] py-4 text-white dark:bg-[#111116]">
+      <PixelEdge className="site-footer-edge" />
       <div className="mx-auto shell">
         <div className="flex items-end justify-between gap-8 py-16 max-[799px]:flex-col max-[799px]:items-start">
           <div>

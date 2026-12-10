@@ -276,6 +276,9 @@
   --brand-accent: #7046d5;
   --brand-accent-deep: #5933b5;
   --brand-live: #4ade80;
+  --brand-void: #17141c; /* sections « nuit » */
+  --brand-panel: #221d2a; /* cartes dans une section nuit */
+  --grid-dot: rgb(36 35 42 / 0.13);
 
   /* Alias historiques : les composants existants continuent de fonctionner. */
   --portfolio-ink: var(--brand-ink);
@@ -307,7 +310,10 @@
 }
 body {
   margin: 0;
-  background: var(--brand-paper);
+  background-color: var(--brand-paper);
+  /* Grille de points discrète sur tout le site (le « matériau » MISC). */
+  background-image: radial-gradient(circle at center, var(--grid-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
   color: var(--portfolio-ink);
   font-family: var(--font-poppins), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -1983,10 +1989,13 @@ html.dark {
   color-scheme: dark;
   --brand-ink: #f0edf5;
   --brand-ink-soft: #b8b1c3;
-  --brand-paper: #17141c;
+  --brand-paper: #131418;
   --brand-line: #39323f;
   --brand-accent: #bd9af3;
   --brand-accent-deep: #a98be8;
+  --brand-void: #0c0b10;
+  --brand-panel: #1a1721;
+  --grid-dot: rgb(240 237 245 / 0.07);
 }
 .nav-actions {
   display: flex;
@@ -2015,9 +2024,6 @@ html.dark {
 }
 .dark .theme-moon {
   display: none;
-}
-.dark body {
-  background: #17141c;
 }
 .dark ::selection {
   background: #654593;
@@ -2267,9 +2273,6 @@ html.dark {
   --portfolio-muted: #aaaab5;
   --portfolio-purple: #b6a1f1;
   --portfolio-line: #303138;
-}
-.dark body {
-  background: #131418;
 }
 .dark .site-header {
   background: #131418f2;
@@ -2591,4 +2594,61 @@ html.js [data-reveal]:not(.is-in) {
 /* Sans JS, le loader ne pourrait jamais se fermer : on ne l'affiche pas. */
 html:not(.js) .loader-screen {
   display: none;
+}
+
+/* ── Fonds : section nuit, halo, projecteur ── */
+.night {
+  position: relative;
+  color: #f0edf5;
+  background-color: var(--brand-void);
+  background-image: radial-gradient(circle at center, rgb(240 237 245 / 0.08) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  --dot-color: #bd9af3;
+}
+.night em {
+  color: #bd9af3;
+}
+/* Bords en pixels posés hors de la section, dans le padding des voisines. */
+.night > .edge-top,
+.site-footer-edge {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  color: var(--brand-void);
+}
+.night > .edge-bottom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--brand-void);
+}
+
+.hero-halo {
+  position: absolute;
+  inset: -8% -12%;
+  background: radial-gradient(closest-side, rgb(112 70 213 / 0.16), transparent);
+  pointer-events: none;
+}
+html.dark .hero-halo {
+  background: radial-gradient(closest-side, rgb(189 154 243 / 0.12), transparent);
+}
+
+/* Projecteur : lumière douce au centre qui estompe la grille de points. */
+.spotlight {
+  background: radial-gradient(55% 65% at 50% 50%, rgb(255 255 255 / 0.95), transparent);
+}
+html.dark .spotlight {
+  background: radial-gradient(55% 65% at 50% 50%, rgb(189 154 243 / 0.06), transparent);
+}
+
+.footer-night {
+  background-image: radial-gradient(circle at center, rgb(240 237 245 / 0.07) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  --edge: #27252e;
+}
+html.dark .footer-night {
+  --edge: #111116;
+}
+.site-footer-edge {
+  color: var(--edge);
 }

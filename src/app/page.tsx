@@ -14,6 +14,7 @@ import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { PortfolioCard } from "@/components/ui/portfolio-card";
 import { DotField } from "@/components/ui/dot-field";
+import { PixelEdge } from "@/components/ui/pixel-edge";
 import { useLanguage } from "@/components/layout/language-provider";
 export default function HomePage() {
   const { language } = useLanguage();
@@ -49,6 +50,7 @@ export default function HomePage() {
         </div>
           
           <div className="relative h-[clamp(440px,46vw,620px)] max-[1050px]:h-[clamp(400px,48vw,500px)] max-[799px]:h-[clamp(390px,82vw,540px)] max-[560px]:h-[min(125vw,470px)]">
+            <div className="hero-halo" aria-hidden="true" />
             <Image
               src="/assets/profil.png"
               alt="Portrait de Landry Rakotoarison"
@@ -110,18 +112,19 @@ export default function HomePage() {
           )}
         </div>
       </section>
-      <section className="border-y border-[#e6e3e9] bg-[#f2eff8] dark:border-[#39323f] dark:bg-[#17181d]">
+      <section className="night">
+        <PixelEdge className="edge-top" />
         <div className="mx-auto shell py-[88px]">
           <div data-reveal className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
             <div>
-              <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773] dark:text-[#b8b1c3]">02 / {en ? "WHAT I CAN BRING" : "CE QUE JE PEUX APPORTER"}</p>
-              <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px] dark:text-[#f0edf5]">
+              <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#b8b1c3]">02 / {en ? "WHAT I CAN BRING" : "CE QUE JE PEUX APPORTER"}</p>
+              <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px] text-[#f0edf5]">
                 {en ? "Think about the experience." : "Penser l’expérience."}
                 <br />
                 <em>{en ? "Build the solution." : "Construire la solution."}</em>
               </h2>
             </div>
-            <p className="max-w-[390px] text-sm leading-7 text-[#696773] dark:text-[#b8b1c3]">
+            <p className="max-w-[390px] text-sm leading-7 text-[#b8b1c3]">
               {en ? "From interface to data, I connect technical details to users’ needs." : "De l’interface aux données, je relie les détails techniques aux besoins des utilisateurs."}
             </p>
           </div>
@@ -146,21 +149,23 @@ export default function HomePage() {
                 tags: "Node.js / API REST / Bases de données",
               },
             ].map(({ icon: Icon, title, text, tags }, i) => (
-              <Link href="/services" className="group rounded-xl border border-[#e6e3e9] bg-white p-7 transition hover:-translate-y-1 hover:border-[#b59cd9] hover:shadow-lg dark:border-[#39323f] dark:bg-[#201b27] dark:hover:border-[#8e6acb]" key={title}>
-                <div className="flex items-center justify-between text-[#7046d5] dark:text-[#c4a6fa]">
+              <Link href="/services" className="group rounded-3xl border border-white/10 bg-[var(--brand-panel)] p-7 transition hover:-translate-y-1 hover:border-[#8e6acb] hover:shadow-[0_20px_60px_-20px_rgb(189_154_243_/_0.35)]" key={title}>
+                <div className="flex items-center justify-between text-[#c4a6fa]">
                   <Icon size={25} />
-                  <span className="text-[#8b8494] dark:text-[#b8a6ca]">0{i + 1}</span>
+                  <span className="text-[#b8a6ca]">0{i + 1}</span>
                 </div>
-                <h3 className="mt-7 text-lg font-medium dark:text-[#f0edf5]">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#696773] dark:text-[#b8b1c3]">{text}</p>
-                <small className="mt-5 block text-[10px] font-medium tracking-wide text-[#696773] dark:text-[#b8a6ca]">{tags}</small>
-                <ArrowUpRight className="mt-6 text-[#7046d5] transition group-hover:translate-x-1 dark:text-[#c4a6fa]" size={20} />
+                <h3 className="mt-7 text-lg font-medium text-[#f0edf5]">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#b8b1c3]">{text}</p>
+                <small className="mt-5 block text-[10px] font-medium tracking-wide text-[#b8a6ca]">{tags}</small>
+                <ArrowUpRight className="mt-6 text-[#c4a6fa] transition group-hover:translate-x-1" size={20} />
               </Link>
             ))}
           </div>
         </div>
+        <PixelEdge flip className="edge-bottom" />
       </section>
-      <section data-reveal className="mx-auto grid shell grid-cols-2 gap-16 py-[88px] max-[799px]:grid-cols-1 max-[799px]:gap-8">
+      <div className="spotlight">
+      <section data-reveal className="mx-auto grid shell grid-cols-2 gap-16 py-[128px] max-[799px]:grid-cols-1 max-[799px]:gap-8">
         <div>
           <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">03 / {en ? "BEHIND THE CODE" : "DERRIÈRE LE CODE"}</p>
           <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px]">
@@ -185,6 +190,7 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+      </div>
     </>
   );
 }
