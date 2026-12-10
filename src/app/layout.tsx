@@ -8,6 +8,7 @@ import AppWrapper from "@/components/layout/AppWrapper";
 import { themeInitScript } from "@/lib/theme";
 import { LanguageProvider } from "@/components/layout/language-provider";
 import { MotionEffects, PageTransition } from "@/components/layout/motion";
+import { CursorTrail } from "@/components/ui/cursor-trail";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <LanguageProvider>
             <Navigation />
             <MotionEffects />
+            <CursorTrail />
             <main id="main-content" tabIndex={-1}>
               <PageTransition>{children}</PageTransition>
             </main>
