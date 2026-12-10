@@ -41,17 +41,20 @@ export function sampleDots(
 export type Offset = { px: number; py: number; vx: number; vy: number };
 
 export type SpringOptions = {
-  reach: number;
-  push: number;
-  stiffness: number;
-  damping: number;
+  reach: number; // rayon d'activation (px)
+  force: number; // répulsion, divisée par le carré de la distance
+  spring: number; // rappel vers la position de repos
+  friction: number; // amortissement de la vitesse
 };
 
-export const SPRING: SpringOptions = { reach: 70, push: 1.6, stiffness: 0.08, damping: 0.82 };
+export const SPRING: SpringOptions = { reach: 175, force: 6500, spring: 0.02, friction: 0.93 };
+
+/** Distance² minimale : évite une force infinie quand le curseur est pile sur un point. */
+const MIN_D2 = 64;
 
 /**
  * Avance d'une frame le décalage (px/py) d'un point : repoussé par le curseur
- * dans un rayon `reach` (force linéaire décroissante), rappelé vers 0 par un ressort.
+ * dans un rayon `reach` (force en 1/d²), rappelé vers 0 par un ressort amorti.
  * La position de repos (x/y) ne bouge jamais.
  */
 export function stepSpring(dot: RestDot & Offset, mx: number, my: number, o: SpringOptions = SPRING): void {
@@ -60,12 +63,12 @@ export function stepSpring(dot: RestDot & Offset, mx: number, my: number, o: Spr
   const d2 = dx * dx + dy * dy;
   if (d2 < o.reach * o.reach && d2 > 0.0001) {
     const d = Math.sqrt(d2);
-    const f = o.push * (1 - d / o.reach);
+    const f = o.force / Math.max(d2, MIN_D2);
     dot.vx += (dx / d) * f;
     dot.vy += (dy / d) * f;
   }
-  dot.vx = (dot.vx - dot.px * o.stiffness) * o.damping;
-  dot.vy = (dot.vy - dot.py * o.stiffness) * o.damping;
+  dot.vx = (dot.vx - dot.px * o.spring) * o.friction;
+  dot.vy = (dot.vy - dot.py * o.spring) * o.friction;
   dot.px += dot.vx;
   dot.py += dot.vy;
 }

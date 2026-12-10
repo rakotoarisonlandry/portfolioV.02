@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { sampleDots, stepSpring, type DotMode, type RestDot } from "@/lib/dots";
-import { easeOut } from "@/lib/motion";
+import { easeInOutCubic, easeOut } from "@/lib/motion";
 
 export type DotState = "form" | "burst" | "idle";
 
@@ -57,7 +57,7 @@ export function DotField({
   interactive = false,
   state = "idle",
   fit = "contain",
-  duration = 900,
+  duration = 1500,
   className = "",
   onDone,
 }: DotFieldProps) {
@@ -65,10 +65,12 @@ export function DotField({
   const stateRef = useRef<DotState>(state);
   const onDoneRef = useRef(onDone);
   const restartRef = useRef<() => void>(() => {});
+  const durationRef = useRef(duration);
 
   useEffect(() => {
     onDoneRef.current = onDone;
-  }, [onDone]);
+    durationRef.current = duration;
+  }, [onDone, duration]);
 
   useEffect(() => {
     stateRef.current = state;
@@ -106,8 +108,9 @@ export function DotField({
       raf = 0;
       if (t0 < 0) t0 = now;
       const phase = stateRef.current;
-      const k = reduced || phase === "idle" ? 1 : Math.min(1, (now - t0) / duration);
-      const e = easeOut(k);
+      const k = reduced || phase === "idle" ? 1 : Math.min(1, (now - t0) / durationRef.current);
+      // assemblage en cubique in-out, explosion en sortie rapide
+      const e = phase === "form" ? easeInOutCubic(k) : easeOut(k);
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = color;
       ctx.globalAlpha = phase === "form" ? e : phase === "burst" ? 1 - e : 1;
@@ -264,7 +267,7 @@ export function DotField({
       window.removeEventListener("pointermove", onPointer);
       restartRef.current = () => {};
     };
-  }, [src, text, mode, gap, dot, interactive, fit, duration]);
+  }, [src, text, mode, gap, dot, interactive, fit]);
 
   return (
     <canvas

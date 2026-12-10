@@ -66,7 +66,6 @@ export default function HomePage() {
               dot={5}
               interactive
               state="form"
-              duration={1400}
               className="absolute inset-0"
             />
           </div>

@@ -30,7 +30,7 @@ export function Footer() {
           className="h-[clamp(110px,20vw,260px)]"
           style={{ "--dot-color": "#bd9af3" } as CSSProperties}
         >
-          <DotField text="landry." gap={4} dot={2.6} interactive state="form" duration={1400} />
+          <DotField text="landry." gap={4} dot={2.6} interactive state="form" />
         </div>
         <div className="flex items-center justify-between gap-6 border-t border-white/20 py-6 text-xs max-[799px]:flex-wrap">
           <Link href="/" className="wordmark">

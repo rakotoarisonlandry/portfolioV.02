@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Loader from "@/components/ui/Loader";
 
-const LOADER_MINIMUM_DURATION = 1000;
+const LOADER_MINIMUM_DURATION = 1500; // = durée d'assemblage des points
 
 export default function AppWrapper({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"form" | "burst" | "done">("form");

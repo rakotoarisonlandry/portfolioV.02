@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sampleDots, stepSpring } from "./dots.ts";
-import { easeOut, railProgress } from "./motion.ts";
+import { easeInOutCubic, easeOut, easeOutExpo, railProgress, sweepProgress } from "./motion.ts";
 
 function image(width, height, pixel) {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -51,4 +51,20 @@ test("railProgress : 0 à 85 % de l'écran, 1 quand le bas passe 45 %", () => {
   assert.equal(railProgress(2000, 200, 1000), 0);
   assert.equal(railProgress(-500, 200, 1000), 1);
   assert.equal(railProgress(550, 200, 1000), 0.5);
+});
+
+test("easeInOutCubic / easeOutExpo : bornes et symétrie", () => {
+  assert.equal(easeInOutCubic(0), 0);
+  assert.equal(easeInOutCubic(1), 1);
+  assert.equal(easeInOutCubic(0.5), 0.5);
+  assert.ok(easeInOutCubic(0.25) < 0.25, "lent au départ");
+  assert.ok(easeOutExpo(0) < 0.01);
+  assert.equal(easeOutExpo(1), 1);
+  assert.ok(easeOutExpo(0.3) > 0.8, "rapide au départ");
+});
+
+test("sweepProgress : 0 à 85 % de l'écran, 1 quand le bas passe 35 %", () => {
+  assert.equal(sweepProgress(850, 100, 1000), 0);
+  assert.equal(sweepProgress(250, 100, 1000), 1);
+  assert.equal(sweepProgress(550, 100, 1000), 0.5);
 });
