@@ -2727,3 +2727,25 @@ a:focus-visible .roll-char > span {
     transform: none;
   }
 }
+
+/* Heure locale : chiffres à molette. Sans JS, elle afficherait 00:00, donc on la masque */
+.local-time {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+html:not(.js) .local-time {
+  display: none;
+}
+.reel {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.reel > span {
+  display: block;
+  transform: translateY(calc(var(--d) * -100%));
+  transition: transform 1.2s var(--ease-swift);
+  transition-delay: calc(var(--i) * 80ms);
+}

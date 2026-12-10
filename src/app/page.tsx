@@ -16,6 +16,7 @@ import { PortfolioCard } from "@/components/ui/portfolio-card";
 import { DotField } from "@/components/ui/dot-field";
 import { PixelEdge } from "@/components/ui/pixel-edge";
 import { SweepText } from "@/components/ui/sweep-text";
+import { LocalTime } from "@/components/ui/local-time";
 import { useLanguage } from "@/components/layout/language-provider";
 export default function HomePage() {
   const { language } = useLanguage();
@@ -46,7 +47,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-1.5 text-[9px] text-[#696773] max-[799px]:text-[10px]">
-            <MapPin size={14} /> {en ? "Based in Madagascar" : "Basé à Madagascar"} <span>·</span> <span className="live-dot mx-1" aria-hidden="true" /> {en ? "Open to remote collaborations" : "Ouvert aux collaborations à distance"}
+            <MapPin size={14} /> {en ? "Based in Madagascar" : "Basé à Madagascar"} <LocalTime /> <span>·</span> <span className="live-dot mx-1" aria-hidden="true" /> {en ? "Open to remote collaborations" : "Ouvert aux collaborations à distance"}
           </div>
         </div>
           
