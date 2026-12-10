@@ -11,6 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { projects } from "@/data/projects";
+import { skills } from "@/data/skills";
 import { PortfolioCard } from "@/components/ui/portfolio-card";
 import { DotField } from "@/components/ui/dot-field";
 import { useLanguage } from "@/components/layout/language-provider";
@@ -68,14 +69,25 @@ export default function HomePage() {
             />
           </div>
       </section>
-      <div className="border-y border-[#e6e3e9] py-5">
-        <div className="mx-auto flex shell flex-wrap items-center justify-between gap-5 max-[799px]:justify-center">
-          <span>{en ? "TOOLS I USE DAILY" : "MES OUTILS AU QUOTIDIEN"}</span>
-          {["React", "Next.js", "TypeScript", "React Native", "Node.js"].map(
-            (item) => (
-              <strong key={item}>{item}</strong>
-            ),
-          )}
+      <div className="border-y border-[var(--brand-line)] py-5">
+        <div className="mx-auto flex shell items-center gap-8 max-[799px]:flex-col max-[799px]:gap-3">
+          <span className="shrink-0 text-[10px] font-semibold tracking-[1.9px] text-[var(--brand-ink-soft)]">
+            {en ? "TOOLS I USE DAILY" : "MES OUTILS AU QUOTIDIEN"}
+          </span>
+          <div className="marquee">
+            <ul className="sr-only">
+              {skills.flatMap((group) => group.items).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="marquee-track" aria-hidden="true">
+              {[0, 1].flatMap((copy) =>
+                skills.flatMap((group) => group.items).map((item) => (
+                  <strong key={`${copy}-${item}`}>{item}</strong>
+                )),
+              )}
+            </div>
+          </div>
         </div>
       </div>
       <section className="mx-auto shell py-[88px]" id="projects">
