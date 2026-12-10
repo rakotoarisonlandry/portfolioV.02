@@ -30,3 +30,23 @@ export function sweepProgress(top: number, height: number, viewport: number): nu
   const p = (0.85 * viewport - top) / (0.5 * viewport + height);
   return clamp01(p);
 }
+
+/** Ease-out quartique : calage (snap) sur une étape. */
+export function easeOutQuart(t: number): number {
+  return 1 - Math.pow(1 - clamp01(t), 4);
+}
+
+/**
+ * Style d'une étape selon son écart d = i - f à l'étape courante (effet « mise au point ») :
+ * décalage vertical en svh, flou nul près du centre puis jusqu'à 12 px, fondu, masquée au-delà de 1,4.
+ */
+export function stepStyle(d: number) {
+  const dist = Math.min(Math.abs(d), 1);
+  const soft = Math.max(0, dist - 0.18) / 0.82;
+  return { y: d * 62, blur: soft * 12, opacity: 1 - dist * 0.97, hidden: Math.abs(d) > 1.4 };
+}
+
+/** Progression d'une section épinglée : 0 quand son haut touche le haut de l'écran, 1 quand son bas touche le bas. */
+export function pinProgress(top: number, height: number, viewport: number): number {
+  return clamp01(-top / Math.max(1, height - viewport));
+}

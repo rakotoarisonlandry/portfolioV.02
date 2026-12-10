@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
-import { PortfolioCard } from "@/components/ui/portfolio-card";
+import { ProjectSteps } from "@/components/sections/project-steps";
 import { HeroPortrait } from "@/components/ui/hero-portrait";
 import { PixelEdge } from "@/components/ui/pixel-edge";
 import { SweepText } from "@/components/ui/sweep-text";
@@ -73,26 +73,7 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-      <section className="mx-auto shell py-[88px]" id="projects">
-        <div data-reveal className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
-          <div>
-            <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">01 / {en ? "SELECTED PROJECTS" : "PROJETS SÉLECTIONNÉS"}</p>
-            <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px]">
-              {en ? <>Code comes <em className="animate-heartbeat">to life.</em></> : <>Le code prend <em className="animate-heartbeat">la vie.</em></>}
-            </h2>
-          </div>
-          <Link href="/work" className="arrow-link inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
-            {en ? "All projects" : "Tous les projets"} <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div data-reveal className="grid grid-cols-2 gap-6 max-[799px]:grid-cols-1">
-          {[projects[0], projects[1], projects[3], projects[4]].map(
-            (project) => (
-              <PortfolioCard key={project.slug} project={project} />
-            ),
-          )}
-        </div>
-      </section>
+      <ProjectSteps projects={[projects[0], projects[1], projects[3], projects[4]]} />
       <section className="night">
         <PixelEdge className="edge-top" />
         <div className="mx-auto shell py-[88px]">

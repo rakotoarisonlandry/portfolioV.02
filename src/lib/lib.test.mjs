@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sampleDots, stepSpring } from "./dots.ts";
-import { easeInOutCubic, easeOut, easeOutExpo, railProgress, sweepProgress } from "./motion.ts";
+import { easeInOutCubic, easeOut, easeOutExpo, pinProgress, railProgress, stepStyle, sweepProgress } from "./motion.ts";
 
 function image(width, height, pixel) {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -67,4 +67,21 @@ test("sweepProgress : 0 à 85 % de l'écran, 1 quand le bas passe 35 %", () => {
   assert.equal(sweepProgress(850, 100, 1000), 0);
   assert.equal(sweepProgress(250, 100, 1000), 1);
   assert.equal(sweepProgress(550, 100, 1000), 0.5);
+});
+
+test("stepStyle : nette au centre, floue et estompée à côté, masquée loin", () => {
+  assert.deepEqual(stepStyle(0), { y: 0, blur: 0, opacity: 1, hidden: false });
+  assert.equal(stepStyle(0.1).blur, 0, "pas de flou sous 0,18");
+  const next = stepStyle(1);
+  assert.equal(next.y, 62);
+  assert.ok(Math.abs(next.blur - 12) < 1e-9);
+  assert.ok(Math.abs(next.opacity - 0.03) < 1e-9);
+  assert.equal(stepStyle(-1.5).hidden, true);
+});
+
+test("pinProgress : 0 à l'entrée, 1 à la sortie de la section épinglée", () => {
+  assert.equal(pinProgress(0, 3000, 1000), 0);
+  assert.equal(pinProgress(-1000, 3000, 1000), 0.5);
+  assert.equal(pinProgress(-2500, 3000, 1000), 1);
+  assert.equal(pinProgress(200, 3000, 1000), 0);
 });
