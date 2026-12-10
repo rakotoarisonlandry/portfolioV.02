@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { DotField } from "./dot-field";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { RobiaVisual } from "./robia-visual";
@@ -15,21 +17,46 @@ export function PortfolioCard({
 }) {
   const { language, t } = useLanguage();
   const english = language === "en";
+  const [hover, setHover] = useState(false);
+  // Le canvas n'est créé qu'au premier survol : pas de coût au chargement de la grille.
+  const [armed, setArmed] = useState(false);
   return (
     <article className={`overflow-hidden rounded-xl border border-[var(--portfolio-line)] bg-white dark:bg-[#1c1d23] ${featured ? "col-span-2" : ""}`}>
       <Link
         href={`/work/${project.slug}`}
-        className={`relative block h-[285px] overflow-hidden bg-gradient-to-br from-[#f0eafa] to-[#faf9f6] dark:from-[#2d2939] dark:to-[#24222c] max-[600px]:h-[240px]`}
+        className={`group relative block h-[285px] overflow-hidden bg-gradient-to-br from-[#f0eafa] to-[#faf9f6] dark:from-[#2d2939] dark:to-[#24222c] max-[600px]:h-[240px]`}
         aria-label={`${t("discover")} ${project.title}`}
+        onPointerEnter={() => {
+          setArmed(true);
+          setHover(true);
+        }}
+        onPointerLeave={() => setHover(false)}
       >
         {project.image ? (
-          <Image
-            src={project.image}
-            alt={`Aperçu du projet ${project.title}`}
-            fill
-            sizes="(max-width: 700px) 100vw, 50vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
-          />
+          <>
+            <Image
+              src={project.image}
+              alt={`Aperçu du projet ${project.title}`}
+              fill
+              sizes="(max-width: 700px) 100vw, 50vw"
+              className="object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-15"
+            />
+            {armed && (
+              <div
+                className={`pointer-events-none absolute inset-0 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}
+              >
+                <DotField
+                  src={project.image}
+                  mode="halftone"
+                  gap={4}
+                  dot={3.2}
+                  fit="cover"
+                  interactive
+                  state={hover ? "form" : "idle"}
+                />
+              </div>
+            )}
+          </>
         ) : (
           <RobiaVisual />
         )}
