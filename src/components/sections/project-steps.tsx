@@ -219,11 +219,8 @@ type Phase = "form" | "burst" | "photo";
 
 /** Même principe que le portrait du hero : points → envol des points → image nette qui se « développe ». */
 function ProjectVisual({ project }: { project: Project }) {
+  // reduced-motion : DotField termine ses phases immédiatement, la photo s'affiche aussitôt
   const [phase, setPhase] = useState<Phase>("form");
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPhase("photo");
-  }, []);
 
   const onDone = (state: DotState) => {
     if (state === "form") setPhase("burst");
