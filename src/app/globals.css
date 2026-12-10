@@ -2652,3 +2652,8 @@ html.dark .footer-night {
 .site-footer-edge {
   color: var(--edge);
 }
+
+/* Défilement figé (loader, menu mobile) : repli quand Lenis est inactif */
+html[data-scroll-lock] {
+  overflow: hidden;
+}

@@ -31,6 +31,10 @@ export default function AppWrapper({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-scroll-lock", phase === "form");
+  }, [phase]);
+
   return (
     <>
       {children}

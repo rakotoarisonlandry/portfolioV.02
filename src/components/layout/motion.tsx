@@ -4,13 +4,23 @@ import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { easeOutExpo } from "@/lib/motion";
 
 export function MotionEffects() {
   // Défilement fluide, désactivé si l'utilisateur réduit les animations (repli : scroll natif).
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: true });
-    return () => lenis.destroy();
+    const lenis = new Lenis({ autoRaf: true, anchors: true, duration: 1.15, easing: easeOutExpo });
+    // Loader et menu mobile posent data-scroll-lock sur <html> : on fige le défilement.
+    const html = document.documentElement;
+    const sync = () => (html.hasAttribute("data-scroll-lock") ? lenis.stop() : lenis.start());
+    const lock = new MutationObserver(sync);
+    lock.observe(html, { attributes: true, attributeFilter: ["data-scroll-lock"] });
+    sync();
+    return () => {
+      lock.disconnect();
+      lenis.destroy();
+    };
   }, []);
 
   // Reveal : chaque [data-reveal] reçoit .is-in une seule fois à son entrée dans l'écran.
@@ -27,7 +37,7 @@ export function MotionEffects() {
           io.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
     );
     const scan = () =>
       document
