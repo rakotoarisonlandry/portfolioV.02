@@ -130,6 +130,7 @@ export default function ServicesPage() {
       <div className="grid grid-cols-2 gap-6 max-[799px]:grid-cols-1">
         {localizedServices.map(({ icon: Icon, title, text, items }) => (
           <article
+            data-cursor="card"
             className="rounded-[12px] border border-[var(--portfolio-line)] bg-[#f1eeef] p-[34px] transition-colors max-[799px]:p-[25px] dark:border-[#39323f] dark:bg-[#201b27]"
             key={title}
           >

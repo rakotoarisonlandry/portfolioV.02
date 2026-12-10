@@ -130,7 +130,7 @@ export default function HomePage() {
                 tags: "Node.js / API REST / Bases de données",
               },
             ].map(({ icon: Icon, title, text, tags }, i) => (
-              <Link href="/services" className="group rounded-3xl border border-white/10 bg-[var(--brand-panel)] p-7 transition hover:-translate-y-1 hover:border-[#8e6acb] hover:shadow-[0_20px_60px_-20px_rgb(189_154_243_/_0.35)]" key={title}>
+              <Link href="/services" data-cursor="card" className="group rounded-3xl border border-white/10 bg-[var(--brand-panel)] p-7 transition hover:-translate-y-1 hover:border-[#8e6acb] hover:shadow-[0_20px_60px_-20px_rgb(189_154_243_/_0.35)]" key={title}>
                 <div className="flex items-center justify-between text-[#c4a6fa]">
                   <Icon size={25} />
                   <span className="text-[#b8a6ca]">0{i + 1}</span>

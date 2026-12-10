@@ -21,7 +21,7 @@ export function PortfolioCard({
   // Le canvas n'est créé qu'au premier survol : pas de coût au chargement de la grille.
   const [armed, setArmed] = useState(false);
   return (
-    <article className={`overflow-hidden rounded-xl border border-[var(--portfolio-line)] bg-white dark:bg-[#1c1d23] ${featured ? "col-span-2" : ""}`}>
+    <article data-cursor="card" className={`overflow-hidden rounded-xl border border-[var(--portfolio-line)] bg-white dark:bg-[#1c1d23] ${featured ? "col-span-2" : ""}`}>
       <Link
         href={`/work/${project.slug}`}
         className={`group relative block h-[285px] overflow-hidden bg-gradient-to-br from-[#f0eafa] to-[#faf9f6] dark:from-[#2d2939] dark:to-[#24222c] max-[600px]:h-[240px]`}

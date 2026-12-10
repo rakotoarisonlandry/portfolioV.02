@@ -2629,6 +2629,36 @@ html:not(.js) .loader-screen {
   transition: transform 1.2s var(--ease-out);
 }
 
+/* Cartes : lueur qui suit la souris (--mx/--my posés par CursorTrail) à la place de la traînée. */
+[data-cursor="card"] {
+  position: relative;
+}
+[data-cursor="card"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--brand-accent) 13%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.night [data-cursor="card"]::after {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(189 154 243 / 0.16),
+    transparent 70%
+  );
+}
+[data-cursor="card"]:hover::after {
+  opacity: 1;
+}
+
 /* Portrait du hero : points → photo nette (« développement »), puis parallaxe. */
 @property --develop {
   syntax: "<percentage>";

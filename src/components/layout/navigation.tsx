@@ -54,7 +54,7 @@ export function Navigation() {
     return () => document.documentElement.removeAttribute("data-scroll-lock");
   }, [open]);
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--portfolio-line)] bg-[#faf9f6ed] backdrop-blur-[16px] dark:bg-[#17141ced]">
+    <header data-cursor="soft" className="sticky top-0 z-40 border-b border-[var(--portfolio-line)] bg-[#faf9f6ed] backdrop-blur-[16px] dark:bg-[#17141ced]">
       <nav className="relative mx-auto flex min-h-[92px] shell items-center justify-between gap-6 max-[799px]:min-h-[76px]" aria-label="Navigation principale">
         <Link href="/" className="text-[30px] font-bold tracking-[-1.8px] text-[#24232a] dark:text-[#f0edf5]" onClick={() => setOpen(false)}>
           <RollText text="landry." />

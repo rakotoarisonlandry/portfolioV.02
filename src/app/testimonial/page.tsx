@@ -114,6 +114,7 @@ export default function TestimonialPage() {
             {testimonials.map((testimonial) => (
               <div
                 key={testimonial.id}
+                data-cursor="card"
                 className="relative rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:shadow-xl dark:border-[#39323f] dark:bg-[#1c1d23]"
               >
                 <Quote

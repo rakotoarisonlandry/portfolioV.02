@@ -22,7 +22,7 @@ export function BlogCard({
   slug,
 }: BlogCardProps) {
   return (
-    <article className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+    <article data-cursor="card" className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
       <div className="relative overflow-hidden">
         <Image
           src={image || "/placeholder.svg"}
