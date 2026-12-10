@@ -8,7 +8,7 @@ export function Footer() {
   const english = language === "en";
   return (
     <footer className="bg-[#27252e] py-4 text-white dark:bg-[#111116]">
-      <div className="mx-auto w-[min(1200px,calc(100%-96px))] max-[799px]:w-[calc(100%-40px)]">
+      <div className="mx-auto shell">
         <div className="flex items-end justify-between gap-8 py-16 max-[799px]:flex-col max-[799px]:items-start">
           <div>
             <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[var(--portfolio-muted)]">{english ? "AN IDEA, A CHALLENGE, A PROJECT?" : "UNE IDÉE, UN DÉFI, UN PROJET ?"}</p>

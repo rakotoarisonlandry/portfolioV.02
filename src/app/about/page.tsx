@@ -8,7 +8,7 @@ export default function AboutPage() {
   const { language } = useLanguage();
   const en = language === "en";
   return (
-    <div className="mx-auto w-[min(1200px,calc(100%-96px))] py-[88px] max-[1050px]:w-[calc(100%-64px)] max-[799px]:w-[calc(100%-40px)] max-[799px]:py-[58px]">
+    <div className="mx-auto shell py-[88px] max-[799px]:py-[58px]">
       <header className="mb-[55px] max-w-[850px]">
         <p className="mb-5 text-[10px] font-semibold leading-[1.6] tracking-[1.9px] text-[var(--portfolio-muted)]">{en ? "ABOUT / LANDRY RAKOTOARISON" : "À PROPOS / LANDRY RAKOTOARISON"}</p>
         <h1 className="mb-6 text-[clamp(42px,5.4vw,70px)] font-medium leading-[1.15] tracking-[-3px] max-[799px]:text-[42px]">

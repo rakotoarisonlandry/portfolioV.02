@@ -36,7 +36,7 @@ export function Navigation() {
   }, []);
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--portfolio-line)] bg-[#faf9f6ed] backdrop-blur-[16px] dark:bg-[#17141ced]">
-      <nav className="relative mx-auto flex min-h-[92px] w-[min(1200px,calc(100%-96px))] items-center justify-between gap-6 max-[1050px]:w-[calc(100%-64px)] max-[799px]:min-h-[76px] max-[799px]:w-[calc(100%-40px)]" aria-label="Navigation principale">
+      <nav className="relative mx-auto flex min-h-[92px] shell items-center justify-between gap-6 max-[799px]:min-h-[76px]" aria-label="Navigation principale">
         <Link href="/" className="text-[30px] font-bold tracking-[-1.8px] text-[#24232a] dark:text-[#f0edf5]" onClick={() => setOpen(false)}>
           landry<span>.</span>
           <span className="wordmark-caption">DEV & CREATIVE</span>

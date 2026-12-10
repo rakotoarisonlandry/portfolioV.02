@@ -14,7 +14,7 @@ export function ProjectPageContent({ slug }: { slug: string }) {
   if (!project) return null;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
-    <article className="mx-auto w-[min(1200px,calc(100%-96px))] py-[88px] max-[1050px]:w-[calc(100%-64px)] max-[799px]:w-[calc(100%-40px)] max-[799px]:py-[58px]">
+    <article className="mx-auto shell py-[88px] max-[799px]:py-[58px]">
       <Link href="/work" className="inline-flex items-center gap-2 text-xs text-[var(--portfolio-muted)] hover:text-[var(--portfolio-purple)]"><ArrowLeft size={16} /> {en ? "All projects" : "Tous les projets"}</Link>
       <header className="mb-[55px] mt-8 max-w-[850px]">
         <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[var(--portfolio-muted)]">{project.label}</p>

@@ -18,7 +18,7 @@ export default function HomePage() {
   const en = language === "en";
   return (
     <>
-      <section className="mx-auto grid w-[min(1200px,calc(100%-96px))] grid-cols-[1.08fr_1fr] items-center gap-16 py-20 max-[1050px]:w-[calc(100%-64px)] max-[1050px]:gap-8 max-[799px]:grid-cols-1 max-[799px]:gap-10 max-[799px]:py-12">
+      <section className="mx-auto grid shell grid-cols-[1.08fr_1fr] items-center gap-16 py-20 max-[1050px]:gap-8 max-[799px]:grid-cols-1 max-[799px]:gap-10 max-[799px]:py-12">
         <div className="max-w-[600px]">
           <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold tracking-[1.4px] text-[#696773]">
              {en ? "FULLSTACK DEVELOPER · WEB & MOBILE" : "DÉVELOPPEUR FULLSTACK · WEB & MOBILE"}
@@ -58,7 +58,7 @@ export default function HomePage() {
           </div>
       </section>
       <div className="border-y border-[#e6e3e9] py-5">
-        <div className="mx-auto flex w-[min(1200px,calc(100%-96px))] flex-wrap items-center justify-between gap-5 max-[1050px]:w-[calc(100%-64px)] max-[799px]:justify-center">
+        <div className="mx-auto flex shell flex-wrap items-center justify-between gap-5 max-[799px]:justify-center">
           <span>{en ? "TOOLS I USE DAILY" : "MES OUTILS AU QUOTIDIEN"}</span>
           {["React", "Next.js", "TypeScript", "React Native", "Node.js"].map(
             (item) => (
@@ -67,7 +67,7 @@ export default function HomePage() {
           )}
         </div>
       </div>
-      <section className="mx-auto w-[min(1200px,calc(100%-96px))] py-[88px] max-[1050px]:w-[calc(100%-64px)]" id="projects">
+      <section className="mx-auto shell py-[88px]" id="projects">
         <div className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
           <div>
             <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">01 / {en ? "SELECTED PROJECTS" : "PROJETS SÉLECTIONNÉS"}</p>
@@ -88,7 +88,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="border-y border-[#e6e3e9] bg-[#f2eff8] dark:border-[#39323f] dark:bg-[#17181d]">
-        <div className="mx-auto w-[min(1200px,calc(100%-96px))] py-[88px] max-[1050px]:w-[calc(100%-64px)]">
+        <div className="mx-auto shell py-[88px]">
           <div className="mb-10 flex items-end justify-between gap-8 max-[799px]:items-start max-[799px]:flex-col">
             <div>
               <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773] dark:text-[#b8b1c3]">02 / {en ? "WHAT I CAN BRING" : "CE QUE JE PEUX APPORTER"}</p>
@@ -137,7 +137,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto grid w-[min(1200px,calc(100%-96px))] grid-cols-2 gap-16 py-[88px] max-[1050px]:w-[calc(100%-64px)] max-[799px]:grid-cols-1 max-[799px]:gap-8">
+      <section className="mx-auto grid shell grid-cols-2 gap-16 py-[88px] max-[799px]:grid-cols-1 max-[799px]:gap-8">
         <div>
           <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[#696773]">03 / {en ? "BEHIND THE CODE" : "DERRIÈRE LE CODE"}</p>
           <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium leading-tight tracking-[-1.8px]">
