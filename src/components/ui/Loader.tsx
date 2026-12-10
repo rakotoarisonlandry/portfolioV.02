@@ -11,7 +11,7 @@ export default function Loader({
 }) {
   return (
     <div
-      className={`fixed inset-0 z-[100] grid place-items-center bg-[var(--brand-paper)] transition-opacity duration-700 ${phase === "burst" ? "pointer-events-none opacity-0" : ""}`}
+      className={`loader-screen fixed inset-0 z-[100] grid place-items-center bg-[var(--brand-paper)] transition-opacity duration-700 ${phase === "burst" ? "pointer-events-none opacity-0" : ""}`}
       role="status"
       aria-live="polite"
       aria-label="Chargement du portfolio"
