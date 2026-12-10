@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { PortfolioCard } from "@/components/ui/portfolio-card";
+import { DotField } from "@/components/ui/dot-field";
 import { useLanguage } from "@/components/layout/language-provider";
 export default function HomePage() {
   const { language } = useLanguage();
@@ -34,15 +35,15 @@ export default function HomePage() {
             {en ? <>I’m <strong>Landry.</strong> I turn ideas into useful, intuitive and carefully crafted digital experiences.</> : <>Moi, c’est <strong>Landry.</strong> Je transforme des idées en expériences numériques utiles, intuitives et soignées.</>}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6 max-[560px]:gap-4">
-            <Link href="/work" className="inline-flex min-h-12 items-center justify-center gap-3.5 rounded-md bg-[#7046d5] px-6 py-3.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#5933b5]">
+            <Link href="/work" className="btn-sheen arrow-link inline-flex min-h-12 items-center justify-center gap-3.5 rounded-md bg-[#7046d5] px-6 py-3.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#5933b5]">
               {en ? "Explore my projects" : "Explorer mes projets"} <ArrowUpRight size={18} />
             </Link>
-            <Link href="/about" className="inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
+            <Link href="/about" className="arrow-link inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
               {en ? "Get to know me" : "Faire connaissance"} <ArrowUpRight size={16} />
             </Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-1.5 text-[9px] text-[#696773] max-[799px]:text-[10px]">
-            <MapPin size={14} /> {en ? "Based in Madagascar" : "Basé à Madagascar"} <span>·</span> {en ? "Open to remote collaborations" : "Ouvert aux collaborations à distance"}
+            <MapPin size={14} /> {en ? "Based in Madagascar" : "Basé à Madagascar"} <span>·</span> <span className="live-dot mx-1" aria-hidden="true" /> {en ? "Open to remote collaborations" : "Ouvert aux collaborations à distance"}
           </div>
         </div>
           
@@ -53,7 +54,17 @@ export default function HomePage() {
               fill
               priority
               sizes="(max-width: 799px) 90vw, 42vw"
-              className="object-contain object-center p-0"
+              className="dots-fallback object-contain object-center p-0 transition-opacity"
+            />
+            <DotField
+              src="/assets/profil.png"
+              mode="halftone"
+              gap={5}
+              dot={5}
+              interactive
+              state="form"
+              duration={1400}
+              className="absolute inset-0"
             />
           </div>
       </section>
@@ -75,7 +86,7 @@ export default function HomePage() {
               {en ? <>Code comes <em className="animate-heartbeat">to life.</em></> : <>Le code prend <em className="animate-heartbeat">la vie.</em></>}
             </h2>
           </div>
-          <Link href="/work" className="inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
+          <Link href="/work" className="arrow-link inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
             {en ? "All projects" : "Tous les projets"} <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -150,7 +161,7 @@ export default function HomePage() {
           <p className="text-sm leading-8 text-[#696773]">
             {en ? "I’m Landry Rakotoarison, a fullstack developer based in Madagascar. I create products where technology serves a concrete purpose, from recycling with Plastikôo to local SEO with our RobIA project." : "Je suis Landry Rakotoarison, développeur fullstack basé à Madagascar. J’aime créer des produits où la technique sert un usage concret, du recyclage avec Plastikôo au SEO local avec notre projet RobIA."}
           </p>
-          <Link href="/about" className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
+          <Link href="/about" className="arrow-link mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#696773] transition hover:text-[#7046d5]">
             {en ? "Discover my journey" : "Découvrir mon parcours"} <ArrowUpRight size={17} />
           </Link>
           <a

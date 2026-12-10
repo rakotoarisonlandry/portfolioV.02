@@ -63,7 +63,7 @@ export function Navigation() {
         <div className="nav-actions">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-md bg-[#27252e] px-5 text-xs font-medium text-white dark:bg-[#eeedf3] dark:text-[#202027] max-[799px]:hidden">
+          <Link href="/contact" className="btn-sheen inline-flex min-h-12 items-center gap-3 rounded-md bg-[#27252e] px-5 text-xs font-medium text-white dark:bg-[#eeedf3] dark:text-[#202027] max-[799px]:hidden">
             {t("contact")} <ArrowUpRight size={16} />
           </Link>
           <button
