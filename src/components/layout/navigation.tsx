@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { RollText } from "@/components/ui/roll-text";
 import { LanguageSwitcher } from "./language-switcher";
 import { useLanguage } from "./language-provider";
 export function Navigation() {
@@ -17,6 +18,19 @@ export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  // Pastille qui glisse sous le lien survolé ou focalisé
+  const showPill = (event: { currentTarget: HTMLElement }) => {
+    const link = event.currentTarget;
+    const el = pill.current;
+    if (!el) return;
+    el.style.setProperty("--x", `${link.offsetLeft}px`);
+    el.style.setProperty("--w", `${link.offsetWidth}px`);
+    el.dataset.on = "";
+  };
+  const hidePill = () => {
+    delete pill.current?.dataset.on;
+  };
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -43,14 +57,17 @@ export function Navigation() {
     <header className="sticky top-0 z-40 border-b border-[var(--portfolio-line)] bg-[#faf9f6ed] backdrop-blur-[16px] dark:bg-[#17141ced]">
       <nav className="relative mx-auto flex min-h-[92px] shell items-center justify-between gap-6 max-[799px]:min-h-[76px]" aria-label="Navigation principale">
         <Link href="/" className="text-[30px] font-bold tracking-[-1.8px] text-[#24232a] dark:text-[#f0edf5]" onClick={() => setOpen(false)}>
-          landry<span>.</span>
+          <RollText text="landry." />
           <span className="wordmark-caption">DEV & CREATIVE</span>
         </Link>
-        <div className="desktop-nav">
+        <div className="desktop-nav" onPointerLeave={hidePill} onBlur={hidePill}>
+          <span ref={pill} className="nav-pill" aria-hidden="true" />
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              onPointerEnter={showPill}
+              onFocus={showPill}
               aria-current={
                 (
                   link.href === "/"

@@ -424,12 +424,13 @@ h2 {
   margin-top: 9px;
 }
 .desktop-nav {
+  position: relative;
   display: flex;
-  gap: 30px;
+  gap: 6px;
 }
 .desktop-nav a {
   font-size: 12px;
-  padding-block: 12px;
+  padding: 12px;
   color: var(--portfolio-muted);
   position: relative;
 }
@@ -2668,5 +2669,61 @@ html.js .sweep-word:not(.is-lit) {
 @media (prefers-reduced-motion: reduce) {
   html.js .sweep-word:not(.is-lit) {
     opacity: 1;
+  }
+}
+
+/* Pastille de navigation : glisse d'un lien à l'autre */
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--w, 0);
+  height: 34px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-accent) 11%, transparent);
+  transform: translate(var(--x, 0), -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s var(--ease-swift),
+    width 0.45s var(--ease-swift),
+    opacity var(--dur-base) var(--ease-out);
+}
+.nav-pill[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill {
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+}
+
+/* Roll : les lettres du logo roulent au survol, une à une */
+.roll-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll-char > span {
+  display: block;
+  transition: transform 0.5s var(--ease-swift);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.roll-char > span + span {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+a:hover .roll-char > span,
+a:focus-visible .roll-char > span {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-char > span {
+    transition: none;
+  }
+  a:hover .roll-char > span,
+  a:focus-visible .roll-char > span {
+    transform: none;
   }
 }
