@@ -2629,6 +2629,17 @@ html:not(.js) .loader-screen {
   transition: transform 1.2s var(--ease-out);
 }
 
+/* Loupe du curseur : inverse ce qui est dessous en gardant la teinte (sombre ↔ clair, violet reste violet). */
+.cursor-lens {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+  backdrop-filter: invert(1) hue-rotate(180deg);
+}
+
 /* Cartes : lueur qui suit la souris (--mx/--my posés par CursorTrail) à la place de la traînée. */
 [data-cursor="card"] {
   position: relative;

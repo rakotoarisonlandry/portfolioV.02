@@ -11,19 +11,21 @@ const STEP = 6; // un tampon tous les 6 px parcourus
 type Stamp = { x: number; y: number; t: number; r: number };
 
 /**
- * Traînée de points derrière le curseur, en mix-blend-mode difference.
+ * Traînée de points derrière le curseur. Chaque point est une petite « loupe » qui inverse
+ * ce qui est dessous en gardant la teinte (invert + hue-rotate 180°) : le texte sombre devient
+ * clair, le fond clair devient sombre, le violet reste violet. Le texte reste donc lisible
+ * quelle que soit sa couleur. Les points sont tracés dans un clip-path, recalculé à chaque frame.
  * Elle s'adapte à la zone survolée ([data-cursor]) :
  * - "soft" (header) : traînée fine, coupée sur les liens et boutons (la pastille prend le relais) ;
  * - "card" : pas de traînée, la carte reçoit --mx/--my pour sa lueur qui suit la souris.
  * Souris uniquement (pas d'écran tactile), coupée en reduced-motion.
  */
 export function CursorTrail() {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    const lens = ref.current;
+    if (!lens) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!fine.matches || reduced.matches) return;
@@ -32,13 +34,6 @@ export function CursorTrail() {
     let last: { x: number; y: number } | null = null;
     let raf = 0;
     const heat = new Map<number, number>();
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(innerWidth * dpr);
-      canvas.height = Math.round(innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
 
     const frame = (now: number) => {
       raf = 0;
@@ -61,17 +56,16 @@ export function CursorTrail() {
           }
         }
       }
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
+      // cœur presque plein (points jointifs), bord qui se dissout en petits points
+      let d = "";
       for (const [key, v] of heat) {
         const x = (key % cols) * GAP;
         const y = Math.floor(key / cols) * GAP;
-        const size = 0.8 + v * 1.6;
-        ctx.moveTo(x + size, y);
-        ctx.arc(x, y, size, 0, Math.PI * 2);
+        const r = +(0.8 + v * 3.2).toFixed(2);
+        d += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
       }
-      ctx.fill();
+      lens.style.clipPath = d ? `path("${d}")` : "";
+      lens.style.visibility = d ? "visible" : "hidden";
       if (stamps.length) raf = requestAnimationFrame(frame);
     };
 
@@ -109,23 +103,16 @@ export function CursorTrail() {
       last = null;
     };
 
-    resize();
-    window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[90] h-full w-full mix-blend-difference max-[799px]:hidden"
-    />
+    <div ref={ref} aria-hidden="true" className="cursor-lens max-[799px]:hidden" />
   );
 }
