@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -13,7 +12,7 @@ import {
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { PortfolioCard } from "@/components/ui/portfolio-card";
-import { DotField } from "@/components/ui/dot-field";
+import { HeroPortrait } from "@/components/ui/hero-portrait";
 import { PixelEdge } from "@/components/ui/pixel-edge";
 import { SweepText } from "@/components/ui/sweep-text";
 import { LocalTime } from "@/components/ui/local-time";
@@ -51,26 +50,7 @@ export default function HomePage() {
           </div>
         </div>
           
-          <div className="relative h-[clamp(440px,46vw,620px)] max-[1050px]:h-[clamp(400px,48vw,500px)] max-[799px]:h-[clamp(390px,82vw,540px)] max-[560px]:h-[min(125vw,470px)]">
-            <div className="hero-halo" aria-hidden="true" />
-            <Image
-              src="/assets/profil.png"
-              alt="Portrait de Landry Rakotoarison"
-              fill
-              priority
-              sizes="(max-width: 799px) 90vw, 42vw"
-              className="dots-fallback object-contain object-center p-0 transition-opacity"
-            />
-            <DotField
-              src="/assets/profil.png"
-              mode="halftone"
-              gap={5}
-              dot={5}
-              interactive
-              state="form"
-              className="absolute inset-0"
-            />
-          </div>
+          <HeroPortrait />
       </section>
       <div className="border-y border-[var(--brand-line)] py-5">
         <div className="mx-auto flex shell items-center gap-8 max-[799px]:flex-col max-[799px]:gap-3">

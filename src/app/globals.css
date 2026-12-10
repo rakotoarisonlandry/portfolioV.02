@@ -2549,11 +2549,6 @@ html.js [data-reveal]:not(.is-in) {
   }
 }
 
-/* Image de repli masquée quand le champ de points est prêt. */
-.dots-ready > .dots-fallback {
-  opacity: 0;
-}
-
 .steps-rail-track {
   height: 2px;
   margin-bottom: var(--space-m);
@@ -2629,6 +2624,41 @@ html:not(.js) .loader-screen {
   inset: -8% -12%;
   background: radial-gradient(closest-side, rgb(112 70 213 / 0.16), transparent);
   pointer-events: none;
+  /* parallaxe : le halo part à l'opposé de la photo */
+  transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 16px), 0);
+  transition: transform 1.2s var(--ease-out);
+}
+
+/* Portrait du hero : points → photo nette (« développement »), puis parallaxe. */
+@property --develop {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.hero-parallax {
+  transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0);
+  transition: transform 1.2s var(--ease-out);
+}
+html.js .hero-portrait .hero-photo {
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 var(--develop), transparent calc(var(--develop) + 22%));
+  mask-image: radial-gradient(circle at 50% 42%, #000 var(--develop), transparent calc(var(--develop) + 22%));
+}
+html.js .hero-portrait:is([data-phase="burst"], [data-phase="photo"]) .hero-photo {
+  opacity: 1;
+  animation: photo-develop 1.4s var(--ease-out) both;
+}
+@keyframes photo-develop {
+  from {
+    --develop: 0%;
+    filter: blur(10px) saturate(0.3);
+    scale: 1.045;
+  }
+  to {
+    --develop: 130%;
+    filter: none;
+    scale: 1;
+  }
 }
 html.dark .hero-halo {
   background: radial-gradient(closest-side, rgb(189 154 243 / 0.12), transparent);

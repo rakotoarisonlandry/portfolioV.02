@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { onUnlock } from "@/lib/unlock";
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const format = new Intl.DateTimeFormat("fr-FR", {
@@ -20,20 +21,13 @@ export function LocalTime() {
     const tick = () => setTime(format.format(new Date()));
     tick();
     const id = window.setInterval(tick, 10_000);
-    // Attend que le loader soit levé (data-scroll-lock) pour que la molette soit visible.
-    const html = document.documentElement;
-    const lock = new MutationObserver(() => {
-      if (html.hasAttribute("data-scroll-lock")) return;
-      lock.disconnect();
-      setArmed(true);
-    });
+    // Attend aussi que le loader soit levé, pour que la molette soit visible.
+    let stop = () => {};
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        if (html.hasAttribute("data-scroll-lock")) {
-          lock.observe(html, { attributes: true, attributeFilter: ["data-scroll-lock"] });
-        } else setArmed(true);
+        stop = onUnlock(() => setArmed(true));
       },
       { threshold: 0.6 },
     );
@@ -41,7 +35,7 @@ export function LocalTime() {
     return () => {
       window.clearInterval(id);
       io.disconnect();
-      lock.disconnect();
+      stop();
     };
   }, []);
 
