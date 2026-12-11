@@ -11,11 +11,12 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/layout/language-provider";
 import { StepsRail } from "@/components/ui/steps-rail";
+import { FlipText } from "@/components/ui/flip-text";
 const services = [
   {
     icon: Code2,
     title: "Interfaces & applications web",
-    text: "Faire de votre produit une expérience claire et agréable, du premier écran aux usages quotidiens.",
+    text: "Des interfaces claires, rapides et accessibles, du premier écran aux usages quotidiens.",
     items: [
       "Sites vitrines et applications React / Next.js",
       "Interfaces responsive et accessibles",
@@ -25,7 +26,7 @@ const services = [
   {
     icon: Smartphone,
     title: "Applications mobiles",
-    text: "Prolonger votre service sur mobile avec des parcours conçus pour les petits écrans et les interactions tactiles.",
+    text: "Des applications pensées pour les petits écrans et les interactions tactiles, branchées sur les mêmes API que le web.",
     items: [
       "React Native et Expo",
       "Navigation et interactions mobiles",
@@ -34,18 +35,18 @@ const services = [
   },
   {
     icon: Database,
-    title: "Développement fullstack",
-    text: "Relier vos interfaces à une logique métier structurée et à des données bien organisées.",
+    title: "Développement full stack",
+    text: "Relier les interfaces à une logique métier structurée et à des données bien modélisées.",
     items: [
-      "API REST et intégrations",
-      "Modélisation des données",
-      "Applications web et mobile connectées",
+      "API REST sécurisées : JWT, validation, gestion des erreurs",
+      "Modélisation SQL et NoSQL",
+      "Tests unitaires, d’intégration et de bout en bout",
     ],
   },
   {
     icon: Compass,
     title: "Évolution de produits",
-    text: "Partir de votre existant pour identifier les points de friction et faire progresser l’expérience.",
+    text: "Reprendre un existant, repérer les points de friction et améliorer l’expérience comme la maintenabilité.",
     items: [
       "Revue d’interface et de parcours",
       "Refonte de composants",
@@ -61,7 +62,7 @@ export default function ServicesPage() {
         {
           ...services[0],
           title: "Web interfaces & applications",
-          text: "Make your product a clear and enjoyable experience, from the first screen to everyday use.",
+          text: "Clear, fast and accessible interfaces, from the first screen to everyday use.",
           items: [
             "React / Next.js websites and applications",
             "Responsive and accessible interfaces",
@@ -71,7 +72,7 @@ export default function ServicesPage() {
         {
           ...services[1],
           title: "Mobile applications",
-          text: "Extend your service to mobile with journeys designed for small screens and touch interactions.",
+          text: "Apps designed for small screens and touch interactions, wired to the same APIs as the web.",
           items: [
             "React Native and Expo",
             "Mobile navigation and interactions",
@@ -80,18 +81,18 @@ export default function ServicesPage() {
         },
         {
           ...services[2],
-          title: "Fullstack development",
-          text: "Connect your interfaces to structured business logic and well-organized data.",
+          title: "Full stack development",
+          text: "Connect interfaces to structured business logic and well-modelled data.",
           items: [
-            "REST APIs and integrations",
-            "Data modelling",
-            "Connected web and mobile applications",
+            "Secure REST APIs: JWT, validation, error handling",
+            "SQL and NoSQL data modelling",
+            "Unit, integration and end-to-end tests",
           ],
         },
         {
           ...services[3],
           title: "Product evolution",
-          text: "Start from what you have to identify friction points and improve the experience.",
+          text: "Take over an existing product, spot friction points and improve both the experience and maintainability.",
           items: [
             "Interface and journey review",
             "Component redesign",
@@ -105,26 +106,19 @@ export default function ServicesPage() {
       <header data-reveal className="mb-[55px] max-w-[850px]">
         <p className="mb-5 text-[10px] font-semibold leading-[1.6] tracking-[1.9px] text-[var(--portfolio-muted)]">
           {en
-            ? "EXPERTISE / FROM NEED TO PRODUCT"
-            : "EXPERTISES / DU BESOIN AU PRODUIT"}
+            ? "EXPERTISE / WHAT I BRING TO YOUR TEAM"
+            : "EXPERTISES / CE QUE J’APPORTE À VOTRE ÉQUIPE"}
         </p>
         <h1 className="mb-6 text-[clamp(42px,5.4vw,70px)] font-medium leading-[1.15] tracking-[-3px]">
-          {en ? "Your vision" : "Votre vision"}
+          <FlipText text={en ? "Your product," : "Votre produit,"} />
           <br />
-          {en ? (
-            <>
-              My know-<em>how</em>
-            </>
-          ) : (
-            <>
-              Mon savoir-<em>faire</em>
-            </>
-          )}
+          <FlipText text={en ? "My" : "Mon"} />{" "}
+          <em><FlipText text={en ? "know-how." : "savoir-faire."} /></em>
         </h1>
         <p className="max-w-[660px] text-[15px] leading-[1.9] text-[var(--portfolio-muted)] max-[799px]:text-[13px]">
           {en
-            ? "Technical support focused on what matters: your users, your goals and product quality."
-            : "Un accompagnement technique attentif à l’essentiel : vos utilisateurs, vos objectifs et la qualité du produit."}
+            ? "What I take on in a product team: complete features, tested and maintainable, from the interface to the API."
+            : "Ce que je prends en charge dans une équipe produit : des fonctionnalités complètes, testées et maintenables, de l’interface à l’API."}
         </p>
       </header>
       <div className="grid grid-cols-2 gap-6 max-[799px]:grid-cols-1">
@@ -163,38 +157,31 @@ export default function ServicesPage() {
       </div>
       <section className="py-[88px] max-[799px]:py-[58px]">
         <p className="mb-5 text-[10px] font-semibold leading-[1.6] tracking-[1.9px] text-[var(--portfolio-muted)]">
-          {en ? "A CLEAR COLLABORATION" : "UNE COLLABORATION LISIBLE"}
+          {en ? "HOW I WORK IN A TEAM" : "MA FAÇON DE TRAVAILLER EN ÉQUIPE"}
         </p>
         <h2 className="text-[clamp(28px,3.2vw,43px)] font-medium tracking-[-1.8px]">
-          {en ? (
-            <>
-              Move forward, <em>step by step.</em>
-            </>
-          ) : (
-            <>
-              Avancer, <em>étape par étape.</em>
-            </>
-          )}
+          <FlipText text={en ? "Move forward," : "Avancer,"} />{" "}
+          <em><FlipText text={en ? "step by step." : "étape par étape."} /></em>
         </h2>
         <StepsRail
           steps={[
             {
               title: en ? "Understand" : "Comprendre",
               text: en
-                ? "Clarify the need, audience and priorities."
-                : "Clarifier le besoin, le public et les priorités.",
+                ? "Clarify the need, users and priorities with the team."
+                : "Clarifier le besoin, les utilisateurs et les priorités avec l’équipe.",
             },
             {
               title: en ? "Design" : "Concevoir",
               text: en
-                ? "Define journeys and a visual direction."
-                : "Définir les parcours et une direction visuelle.",
+                ? "Break work into tasks, define journeys and architecture."
+                : "Découper en tâches, définir les parcours et l’architecture.",
             },
             {
               title: en ? "Develop" : "Développer",
               text: en
-                ? "Build, share progress and adjust."
-                : "Construire, partager les avancées et ajuster.",
+                ? "Code, test, get reviewed and iterate in sprints."
+                : "Coder, tester, faire relire et itérer en sprint.",
             },
             {
               title: en ? "Deliver" : "Livrer",
@@ -208,7 +195,7 @@ export default function ServicesPage() {
           href="/contact"
           className="btn-sheen arrow-link inline-flex min-h-12 items-center justify-center gap-3.5 rounded-md bg-[var(--portfolio-purple)] px-6 py-3.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#5933b5]"
         >
-          {en ? "Let’s discuss your needs" : "Parlons de votre besoin"}{" "}
+          {en ? "Let’s talk about a role" : "Discutons d’un poste"}{" "}
           <ArrowUpRight size={18} />
         </Link>
       </section>

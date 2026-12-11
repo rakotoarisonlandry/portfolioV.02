@@ -6,6 +6,7 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { DotField } from "@/components/ui/dot-field";
 import { PixelEdge } from "@/components/ui/pixel-edge";
 import { useLanguage } from "./language-provider";
+import { FlipText } from "@/components/ui/flip-text";
 export function Footer() {
   const { language } = useLanguage();
   const english = language === "en";
@@ -15,15 +16,16 @@ export function Footer() {
       <div className="mx-auto shell">
         <div className="flex items-end justify-between gap-8 py-16 max-[799px]:flex-col max-[799px]:items-start">
           <div>
-            <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[var(--portfolio-muted)]">{english ? "AN IDEA, A CHALLENGE, A PROJECT?" : "UNE IDÉE, UN DÉFI, UN PROJET ?"}</p>
+            <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[var(--portfolio-muted)]">{english ? "A ROLE TO FILL?" : "UN POSTE À POURVOIR ?"}</p>
             <h2>
-              {english ? "Let's create something" : "Créons quelque chose"}
+              <FlipText text={english ? "Let's build something" : "Construisons quelque chose"} />
               <br />
-              {english ? "that makes a " : "qui fait la "}<em>{english ? "difference." : "différence."}</em>
+              <FlipText text={english ? "that makes a" : "qui fait la"} />{" "}
+              <em><FlipText text={english ? "difference." : "différence."} /></em>
             </h2>
           </div>
           <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-md border border-white/30 px-5 text-xs font-medium text-white">
-            {english ? "Let's talk" : "Discutons ensemble"} <ArrowUpRight size={18} />
+            {english ? "Let's talk about a role" : "Discutons d’un poste"} <ArrowUpRight size={18} />
           </Link>
         </div>
         <div

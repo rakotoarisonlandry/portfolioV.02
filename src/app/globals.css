@@ -2629,6 +2629,84 @@ html:not(.js) .loader-screen {
   transition: transform 1.2s var(--ease-out);
 }
 
+/* Titres « volet » (FlipText) : deux copies par lettre dans un masque, vague lettre par lettre. */
+.flip-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.flip-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  /* marge de masque juste suffisante pour accents et jambages (interligne serré),
+     compensée pour garder l'interligne */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  vertical-align: top;
+}
+.flip-char > span {
+  display: block;
+  transition:
+    transform 0.6s cubic-bezier(0.45, 0, 0.55, 1),
+    opacity 0.6s cubic-bezier(0.45, 0, 0.55, 1);
+  transition-delay: calc(var(--i) * 25ms);
+}
+.flip-char > .flip-b {
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+}
+/* repos : A visible, B sous le masque (ou l'inverse une fois les rôles échangés) */
+.flip-b,
+.is-swapped .flip-a {
+  transform: translateY(150%);
+  opacity: 0;
+}
+.is-swapped .flip-b {
+  transform: none;
+  opacity: 1;
+}
+/* vague : la copie visible sort par le haut en s'effaçant, l'autre arrive par le bas */
+.is-turning .flip-a,
+.is-turning.is-swapped .flip-b {
+  transform: translateY(-150%);
+  opacity: 0;
+}
+.is-turning .flip-b,
+.is-turning.is-swapped .flip-a {
+  transform: none;
+  opacity: 1;
+}
+/* échange des rôles instantané en fin de vague */
+.is-settling .flip-char > span {
+  transition: none;
+}
+
+/* Chiffres clés de l'accueil : grille à filets fins (l'écart de 1px laisse voir la couleur de ligne). */
+.facts {
+  gap: 1px;
+  background: var(--brand-line);
+  border-block: 1px solid var(--brand-line);
+}
+.fact {
+  background: var(--brand-paper);
+  padding: 26px 24px 26px 0;
+}
+.fact:not(:first-child) {
+  padding-left: 24px;
+}
+.fact dt {
+  transition: color var(--dur-base) var(--ease-out);
+}
+.fact:hover dt {
+  color: var(--brand-accent);
+}
+@media (max-width: 1050px) {
+  .fact:nth-child(odd) {
+    padding-left: 0;
+  }
+}
+
 /* Loupe du curseur : inverse ce qui est dessous en gardant la teinte (sombre ↔ clair, violet reste violet). */
 .cursor-lens {
   position: fixed;

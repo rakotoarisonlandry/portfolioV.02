@@ -17,11 +17,11 @@ const poppins = Poppins({
 });
 export const metadata: Metadata = {
   title: {
-    default: "Landry - Développeur fullstack, web & mobile",
+    default: "Landry Rakotoarison — Ingénieur en informatique · Développeur Full Stack",
     template: "%s | Landry",
   },
   description:
-    "Portfolio de Landry Rakotoarison, développeur fullstack à Madagascar. Découvrez mes projets web et mobile : RobIA, Plastikôo et mes réalisations React, Next.js et React Native.",
+    "Landry Rakotoarison, ingénieur en informatique (ENI) et développeur Full Stack React, Next.js, React Native et Node.js à Madagascar. Cofondateur de Plastikôo, 1re place Orange Summer Challenge 2024. Disponible pour un poste, ouvert au travail à distance.",
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
