@@ -30,7 +30,7 @@ export function ProjectPageContent({ slug }: { slug: string }) {
       {project.visual && (
         <p className="mt-3 text-[11px] text-[var(--portfolio-muted)]">
           {project.visual === "schema"
-            ? en ? "Visual: architecture diagram of the project." : "Visuel : schéma d’architecture du projet."
+            ? en ? "Visual: diagram of the project." : "Visuel : schéma du projet."
             : en ? "Visual: interface mockup." : "Visuel : maquette d’interface."}
         </p>
       )}

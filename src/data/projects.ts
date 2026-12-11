@@ -25,6 +25,9 @@ export const projects: Project[] = [
     label: "SEO LOCAL · INTELLIGENCE ARTIFICIELLE",
     summary:
       "Un écosystème web et mobile pour rendre le SEO local plus accessible et passer de l’audit à l’action.",
+    image: "/assets/robia.png",
+    visual: "maquette",
+    live: "https://robiacopilot.site/",
     color: "violet",
     stack: ["React", "TypeScript", "Vite", "React Native", "Expo", "Turborepo"],
     context:
@@ -114,7 +117,8 @@ export const projects: Project[] = [
     label: "SIMULATION · RÉSEAU DE TRANSPORT",
     summary:
       "Simuler un réseau ferroviaire de 3 trains et 5 stations, avec une gestion automatique des conflits.",
-    image: "/assets/petri.png",
+    image: "/assets/petri-reseau.png",
+    visual: "schema",
     color: "blue",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI"],
     context:
