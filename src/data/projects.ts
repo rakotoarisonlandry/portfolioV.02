@@ -79,6 +79,54 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "gestion-candidats",
+    title: "RecrutPro",
+    category: ["Web"],
+    label: "FULL STACK · API REST & TESTS",
+    summary:
+      "Une application de gestion de candidats, de l’API sécurisée à l’interface, couverte par des tests à chaque niveau.",
+    image: "/assets/gestion-candidats.png",
+    color: "violet",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "JWT", "Vitest", "Playwright"],
+    context:
+      "Un espace de recrutement pour gérer des candidats : authentification, création, édition, suivi et export. Le projet couvre toute la chaîne, du front-end à l’API.",
+    approach:
+      "Deux dépôts séparés. Côté API : Node.js, Express et TypeScript, données dans MongoDB avec Mongoose, authentification JWT, validation Zod, limitation de débit et journalisation, testés avec Jest et Supertest, avec des tests de charge k6. Côté interface : React, TypeScript, React Query, React Hook Form et Tailwind CSS, testés avec Vitest, Testing Library et Playwright.",
+    features: [
+      "Connexion sécurisée par JWT",
+      "Liste des candidats avec filtres et pagination",
+      "Création, édition, détail et suppression",
+      "Validation asynchrone des candidatures",
+      "Export PDF",
+      "Tests unitaires, d’intégration, E2E et de charge",
+    ],
+    live: "https://frontend-gestion-candidat.onrender.com/",
+    github: "https://github.com/rakotoarisonlandry/Frontend-gestion-candidat",
+  },
+  {
+    slug: "petri-network",
+    title: "Petri Network",
+    category: ["Web", "Expérimentation"],
+    label: "SIMULATION · RÉSEAU DE TRANSPORT",
+    summary:
+      "Simuler un réseau ferroviaire de 3 trains et 5 stations, avec une gestion automatique des conflits.",
+    image: "/assets/petri.png",
+    color: "blue",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI"],
+    context:
+      "Une application web qui modélise un réseau de transport à l’aide d’un réseau de Petri : 3 trains circulent entre 5 stations et doivent partager les quais et les voies sans collision.",
+    approach:
+      "Traduire un modèle formel en tableau de bord lisible : l’état des stations, des quais et des signaux évolue en temps réel, et chaque événement est consigné dans un journal d’activité.",
+    features: [
+      "Simulation de 3 trains sur 5 stations",
+      "Gestion automatique des conflits d’accès aux quais",
+      "Tableau de bord temps réel : quais, signaux, passagers",
+      "Journal d’activité et statistiques système",
+    ],
+    live: "https://petri-network-simulation.vercel.app/",
+    github: "https://github.com/rakotoarisonlandry/petri-network-simulation",
+  },
+  {
     slug: "tech-paradise",
     title: "Tech Paradise",
     category: ["Web"],
