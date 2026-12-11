@@ -17,7 +17,7 @@ const poppins = Poppins({
 });
 export const metadata: Metadata = {
   title: {
-    default: "Landry Rakotoarison — Ingénieur en informatique · Développeur Full Stack",
+    default: "Landry Rakotoarison - Ingénieur en informatique · Développeur Full Stack",
     template: "%s | Landry",
   },
   description:

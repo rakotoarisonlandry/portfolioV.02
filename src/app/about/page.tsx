@@ -106,18 +106,18 @@ export default function AboutPage() {
         <Timeline
           items={[
             {
-              date: "Oct. 2024 – 2026",
+              date: "Oct. 2024 - 2026",
               title: en ? "Co-founder & Lead Full Stack Developer · Plastikôo Madagascar" : "Cofondateur & Lead Développeur Full Stack · Plastikôo Madagascar",
               text: en ? "A web and mobile ecosystem for the circular economy: Next.js, React Native and an Express API." : "Un écosystème web et mobile au service de l’économie circulaire : Next.js, React Native et API Express.",
             },
             {
-              date: en ? "Jul. – Oct. 2024" : "Juil. – oct. 2024",
+              date: en ? "Jul. - Oct. 2024" : "Juil. - oct. 2024",
               title: en ? "Front-End Web & Mobile Developer (intensive internship) · Orange Digital Center" : "Développeur Front-End Web & Mobile (stage intensif) · Orange Digital Center",
               text: en ? "Orange Summer Challenge with the Plastikôo project, which won 1st place." : "Orange Summer Challenge avec le projet Plastikôo, lauréat de la 1re place.",
             },
             {
-              date: en ? "Jul. – Oct. 2023" : "Juil. – oct. 2023",
-              title: en ? "Full Stack Developer (internship) · NY HAVANA – 67HA" : "Développeur Full Stack (stage) · NY HAVANA – 67HA",
+              date: en ? "Jul. - Oct. 2023" : "Juil. - oct. 2023",
+              title: en ? "Full Stack Developer (internship) · NY HAVANA - 67HA" : "Développeur Full Stack (stage) · NY HAVANA - 67HA",
               text: en ? "Management applications built with React, Express and MySQL." : "Applications de gestion avec React, Express et MySQL.",
             },
           ]}
