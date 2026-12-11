@@ -27,6 +27,13 @@ export function ProjectPageContent({ slug }: { slug: string }) {
       <div className="relative h-[min(60vw,620px)] overflow-hidden rounded-xl bg-[#f2eff8] max-[799px]:h-[360px]">
         {project.image ? <Image src={project.image} alt={`${en ? "Project interface" : "Interface du projet"} ${project.title}`} fill priority sizes="(max-width: 1200px) 100vw, 1200px"         className="object-cover" /> : project.slug === "robia" ? ( <RobiaVisual /> ) : ( <div className="absolute inset-0" style={{ "--dot-color": "#7046d5" } as CSSProperties}> <DotField text={project.title} mode="threshold" fit="cover" gap={6} dot={4} interactive state="form" /> </div> )}
       </div>
+      {project.visual && (
+        <p className="mt-3 text-[11px] text-[var(--portfolio-muted)]">
+          {project.visual === "schema"
+            ? en ? "Visual: architecture diagram of the project." : "Visuel : schéma d’architecture du projet."
+            : en ? "Visual: interface mockup." : "Visuel : maquette d’interface."}
+        </p>
+      )}
       <div className="mt-16 grid grid-cols-[0.8fr_1.2fr] gap-16 max-[799px]:grid-cols-1">
         <aside>
           <p className="mb-5 text-[10px] font-semibold tracking-[1.9px] text-[var(--portfolio-muted)]">{en ? "THE PROJECT IN BRIEF" : "LE PROJET EN BREF"}</p>

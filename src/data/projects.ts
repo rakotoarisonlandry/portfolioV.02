@@ -14,6 +14,8 @@
   github?: string;
   /** Projet en cours de développement : affiché avec un badge, sans démo ni code. */
   status?: "wip";
+  /** Nature du visuel quand ce n'est pas une capture réelle : affichée en légende. */
+  visual?: "maquette" | "schema";
 };
 export const projects: Project[] = [
   {
@@ -127,6 +129,54 @@ export const projects: Project[] = [
     ],
     live: "https://petri-network-simulation.vercel.app/",
     github: "https://github.com/rakotoarisonlandry/petri-network-simulation",
+  },
+  {
+    slug: "enseignant",
+    title: "Enseignant",
+    category: ["Mobile"],
+    label: "APPLICATION MOBILE · GESTION",
+    summary:
+      "Une application mobile pour gérer les enseignants, leurs heures et leurs salaires, avec des statistiques en graphique.",
+    image: "/assets/enseignant.png",
+    visual: "maquette",
+    color: "violet",
+    stack: ["React Native", "Expo", "TypeScript", "Expo Router", "NativeWind", "Axios"],
+    context:
+      "Gérer les enseignants d’un établissement : nombre d’heures, taux horaire et salaire, avec une vue d’ensemble de la masse salariale.",
+    approach:
+      "Une application Expo organisée en onglets avec Expo Router et stylée avec NativeWind. Les données passent par une API REST via Axios, et le graphique des salaires est tracé avec react-native-chart-kit.",
+    features: [
+      "Liste des enseignants : heures, taux horaire et salaire",
+      "Ajout, modification et suppression",
+      "Salaire minimum, maximum et masse salariale",
+      "Graphique comparatif des salaires",
+      "Navigation par onglets avec Expo Router",
+    ],
+    github: "https://github.com/rakotoarisonlandry/Enseignant_crud_mobile",
+  },
+  {
+    slug: "medecin",
+    title: "Médecin",
+    category: ["Web"],
+    label: "API REST · CLEAN ARCHITECTURE",
+    summary:
+      "Une API de gestion des médecins et de leurs prestations, écrite en Clean Architecture, en PHP puis en Node.js.",
+    image: "/assets/medecin.png",
+    visual: "schema",
+    color: "blue",
+    stack: ["Node.js", "Express", "PHP", "MySQL", "Clean Architecture"],
+    context:
+      "Gérer des médecins, leur nombre de jours travaillés et leur taux journalier afin de calculer leurs prestations.",
+    approach:
+      "Le code est découpé en couches : présentation (routes et contrôleurs), cas d’usage, domaine (l’entité Medecin et le calcul de la prestation) et infrastructure (le dépôt MySQL). Le projet existe en deux versions, l’une en PHP, l’autre en Node.js avec Express.",
+    features: [
+      "CRUD complet des médecins",
+      "Calcul de la prestation : jours × taux journalier",
+      "Statistiques de performance",
+      "Architecture en couches : présentation, application, domaine, infrastructure",
+      "Persistance MySQL",
+    ],
+    github: "https://github.com/rakotoarisonlandry/medecin_express_api",
   },
   {
     slug: "tech-paradise",
@@ -243,6 +293,7 @@ export const projects: Project[] = [
     label: "COLLABORATION · TEMPS RÉEL",
     summary:
       "Un outil de gestion de projet en équipe : des tableaux Kanban synchronisés en temps réel entre tous les membres.",
+    image: "/assets/orbit.png",
     color: "violet",
     stack: ["Next.js", "TypeScript", "Node.js", "WebSocket", "PostgreSQL", "Prisma"],
     context:
@@ -257,6 +308,7 @@ export const projects: Project[] = [
       "Tests de bout en bout avec Playwright",
     ],
     status: "wip",
+    visual: "maquette",
   },
   {
     slug: "vola",
@@ -265,6 +317,7 @@ export const projects: Project[] = [
     label: "FINTECH · BUDGET PERSONNEL",
     summary:
       "Une application mobile pour suivre ses dépenses au quotidien, pensée pour les usages du mobile money.",
+    image: "/assets/vola.png",
     color: "mint",
     stack: ["React Native", "Expo", "TypeScript", "Spring Boot", "PostgreSQL", "JWT"],
     context:
@@ -279,6 +332,7 @@ export const projects: Project[] = [
       "Statistiques en graphiques",
     ],
     status: "wip",
+    visual: "maquette",
   },
   {
     slug: "pulse",
@@ -287,6 +341,7 @@ export const projects: Project[] = [
     label: "DEVOPS · SUPERVISION D’API",
     summary:
       "Un tableau de bord pour surveiller la santé de ses API : disponibilité, temps de réponse et alertes.",
+    image: "/assets/pulse.png",
     color: "peach",
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Docker", "Grafana", "Jenkins"],
     context:
@@ -301,5 +356,6 @@ export const projects: Project[] = [
       "Pipeline CI/CD Jenkins et conteneurs Docker",
     ],
     status: "wip",
+    visual: "maquette",
   },
 ];
