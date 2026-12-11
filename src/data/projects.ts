@@ -12,6 +12,8 @@
   features: string[];
   live?: string;
   github?: string;
+  /** Projet en cours de développement : affiché avec un badge, sans démo ni code. */
+  status?: "wip";
 };
 export const projects: Project[] = [
   {
@@ -233,5 +235,71 @@ export const projects: Project[] = [
       "Informations de contact",
     ],
     live: "https://landryportfolio.onrender.com/",
+  },
+  {
+    slug: "orbit",
+    title: "Orbit",
+    category: ["Web"],
+    label: "COLLABORATION · TEMPS RÉEL",
+    summary:
+      "Un outil de gestion de projet en équipe : des tableaux Kanban synchronisés en temps réel entre tous les membres.",
+    color: "violet",
+    stack: ["Next.js", "TypeScript", "Node.js", "WebSocket", "PostgreSQL", "Prisma"],
+    context:
+      "Une équipe Agile a besoin de voir l’avancement du sprint au même instant. Orbit réunit tâches, sprints et membres dans un espace partagé.",
+    approach:
+      "Un front-end Next.js et une API Node.js. Chaque déplacement de carte est diffusé par WebSocket à tous les membres connectés. Les données sont modélisées avec Prisma sur PostgreSQL, avec des rôles et des permissions par projet.",
+    features: [
+      "Tableaux Kanban en glisser-déposer",
+      "Synchronisation en temps réel entre les membres",
+      "Sprints, estimations et suivi d’avancement",
+      "Rôles et permissions par projet",
+      "Tests de bout en bout avec Playwright",
+    ],
+    status: "wip",
+  },
+  {
+    slug: "vola",
+    title: "Vola",
+    category: ["Mobile"],
+    label: "FINTECH · BUDGET PERSONNEL",
+    summary:
+      "Une application mobile pour suivre ses dépenses au quotidien, pensée pour les usages du mobile money.",
+    color: "mint",
+    stack: ["React Native", "Expo", "TypeScript", "Spring Boot", "PostgreSQL", "JWT"],
+    context:
+      "À Madagascar, une grande partie des paiements passe par le mobile money. Vola aide à garder une vue claire de son budget : dépenses, revenus et objectifs d’épargne.",
+    approach:
+      "Une application Expo qui fonctionne hors ligne et se synchronise avec une API Spring Boot sécurisée par JWT. Les données sont modélisées dans PostgreSQL et les graphiques restent lisibles sur petit écran.",
+    features: [
+      "Saisie rapide des dépenses et des revenus",
+      "Catégories et budgets mensuels",
+      "Objectifs d’épargne",
+      "Mode hors ligne avec synchronisation",
+      "Statistiques en graphiques",
+    ],
+    status: "wip",
+  },
+  {
+    slug: "pulse",
+    title: "Pulse",
+    category: ["Web"],
+    label: "DEVOPS · SUPERVISION D’API",
+    summary:
+      "Un tableau de bord pour surveiller la santé de ses API : disponibilité, temps de réponse et alertes.",
+    color: "peach",
+    stack: ["Node.js", "TypeScript", "PostgreSQL", "Docker", "Grafana", "Jenkins"],
+    context:
+      "Quand une API tombe, l’équipe doit le savoir avant ses utilisateurs. Pulse interroge régulièrement des points d’accès, enregistre leurs temps de réponse et prévient en cas d’incident.",
+    approach:
+      "Un service Node.js planifie les vérifications et stocke les mesures dans PostgreSQL, que Grafana met en graphiques. L’ensemble tourne dans Docker et chaque modification passe par un pipeline Jenkins : tests, construction de l’image, déploiement.",
+    features: [
+      "Vérifications planifiées des points d’accès",
+      "Historique des temps de réponse et de la disponibilité",
+      "Alertes par e-mail en cas d’incident",
+      "Tableaux de bord Grafana",
+      "Pipeline CI/CD Jenkins et conteneurs Docker",
+    ],
+    status: "wip",
   },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DotField } from "./dot-field";
@@ -57,8 +57,17 @@ export function PortfolioCard({
               </div>
             )}
           </>
-        ) : (
+        ) : project.slug === "robia" ? (
           <RobiaVisual />
+        ) : (
+          <div className="absolute inset-0" style={{ "--dot-color": "#7046d5" } as CSSProperties}>
+            <DotField text={project.title} mode="threshold" fit="cover" gap={5} dot={3.2} interactive state="form" />
+          </div>
+        )}
+        {project.status === "wip" && (
+          <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-semibold tracking-[1.4px] text-[var(--portfolio-purple)]">
+            {english ? "IN DEVELOPMENT" : "EN DÉVELOPPEMENT"}
+          </span>
         )}
         <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-[var(--portfolio-purple)]">
           <ArrowUpRight size={22} />
