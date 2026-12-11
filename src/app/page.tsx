@@ -37,9 +37,9 @@ export default function HomePage() {
           </h1>
           <p className="max-w-[470px] text-sm leading-[1.9] text-[var(--brand-ink-soft)] max-[799px]:max-w-[490px]">
             {en ? (
-              <>I’m <strong className="text-[var(--brand-ink)]">Landry Rakotoarison</strong>, a computer engineer (Master’s degree, ENI). I build reliable web and mobile applications with React, Next.js, React Native and Node.js. Co-founder and lead developer of Plastikôo, <strong className="text-[var(--brand-ink)]">1st place at the Orange Summer Challenge 2024</strong>.</>
+              <>I’m <strong className="text-[var(--brand-ink)]">Landry Rakotoarison</strong>, a computer engineer graduated from the ENI (École Nationale d’Informatique). I build reliable web and mobile applications with React, Next.js, React Native and Node.js. Co-founder and lead developer of Plastikôo, <strong className="text-[var(--brand-ink)]">1st place at the Orange Summer Challenge 2024</strong>.</>
             ) : (
-              <>Moi, c’est <strong className="text-[var(--brand-ink)]">Landry Rakotoarison</strong>, ingénieur en informatique (Master 2, ENI). Je conçois des applications web et mobiles fiables avec React, Next.js, React Native et Node.js. Cofondateur et lead développeur de Plastikôo, <strong className="text-[var(--brand-ink)]">1re place à l’Orange Summer Challenge 2024</strong>.</>
+              <>Moi, c’est <strong className="text-[var(--brand-ink)]">Landry Rakotoarison</strong>, ingénieur en informatique diplômé de l’ENI (École Nationale d’Informatique). Je conçois des applications web et mobiles fiables avec React, Next.js, React Native et Node.js. Cofondateur et lead développeur de Plastikôo, <strong className="text-[var(--brand-ink)]">1re place à l’Orange Summer Challenge 2024</strong>.</>
             )}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6 max-[560px]:gap-4">
@@ -70,7 +70,7 @@ export default function HomePage() {
         </p>
         <dl data-reveal className="facts grid grid-cols-4 max-[1050px]:grid-cols-2">
           {[
-            { k: en ? "Master’s degree" : "Master 2", v: en ? "Computer science · ENI" : "Informatique · ENI" },
+            { k: en ? "Engineer" : "Ingénieur", v: en ? "Computer science · ENI graduate" : "Informatique · diplômé de l’ENI" },
             { k: "Lead dev", v: en ? "Co-founder of Plastikôo" : "Cofondateur de Plastikôo" },
             { k: en ? "1st place" : "1re place", v: "Orange Summer Challenge 2024" },
             { k: en ? "3rd place" : "3e place", v: "POESAM 2025" },

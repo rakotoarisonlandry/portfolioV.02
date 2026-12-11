@@ -130,8 +130,8 @@ export default function AboutPage() {
           <Timeline
             items={[
               {
-                date: en ? "2021 – today" : "2021 – aujourd’hui",
-                title: en ? "Master’s degree in Computer Science · ENI" : "Master 2 en informatique · ENI",
+                date: en ? "Graduated" : "Diplômé",
+                title: en ? "Computer Engineering degree · ENI" : "Diplôme d’ingénieur en informatique · ENI",
                 text: en ? "General Computer Science track: software engineering, system and network administration." : "Parcours Informatique Générale : ingénierie logicielle, administration systèmes et réseaux.",
               },
               {
